@@ -427,8 +427,8 @@ jobs:
     name: rpm ${{ matrix.preset }} (almalinux:10, ${{ matrix.arch }})
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-26.04
-    # AlmaLinux 10.2 of 2026-09-02; move the digest to update it.
-    container: almalinux:10@sha256:957738702313e6ee452cdb17bc1431542c467be9a4e2f4da3b8e551b0ebb9677
+    # AlmaLinux 10.3 of 2026-11-16; move the digest to update it.
+    container: almalinux:10@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375
     timeout-minutes: 150
     strategy:
       fail-fast: false
@@ -624,7 +624,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-26.04
     # The container of the rpm job above.
-    container: almalinux:10@sha256:957738702313e6ee452cdb17bc1431542c467be9a4e2f4da3b8e551b0ebb9677
+    container: almalinux:10@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375
     timeout-minutes: 150
     permissions:
       contents: read

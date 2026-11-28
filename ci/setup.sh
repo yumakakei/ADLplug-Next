@@ -23,14 +23,17 @@ set -euo pipefail
 
 llvm_major=23
 
-# Windows, macOS and the AlmaLinux container: LLVM's release archives.
-llvm_release=23.1.5
+# Windows, macOS and the AlmaLinux container: LLVM's release archives. LLVM
+# released 23.1.6 on 2026-11-17 without an archive for macOS, which it had for
+# 23.1.5 (none as of 2026-11-28): macOS stays on 23.1.5 until there is one.
+llvm_release=23.1.6
 windows_archive=clang+llvm-$llvm_release-x86_64-pc-windows-msvc.tar.zst
-windows_sha256=b2be33385ddc86e83511417a060de927ae8b09d1f3017cc3cdce5c73cd5029d7
-macos_archive=LLVM-$llvm_release-macOS-ARM64.tar.zst
+windows_sha256=7623f582089983c1cb51030cf1996514b19464e5669099571b399e8543770155
+macos_release=23.1.5
+macos_archive=LLVM-$macos_release-macOS-ARM64.tar.zst
 macos_sha256=503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b
 linux_archive=LLVM-$llvm_release-Linux-X64.tar.zst
-linux_sha256=c3107384835f788768f614db610e87fba7077f125ca950eb02a78bab0a308065
+linux_sha256=59e14234f145927f982b50627e8bafaf2fca50151b7d973d6a0b40796ddcfe9a
 
 # Linux: the packages of apt.llvm.org, signed with this key.
 apt_key_fingerprint=6084F3CF814B57C1CF12EFD515CF4D18AF4F7421
@@ -90,9 +93,9 @@ download() {  # url file sha256
   fi
 }
 
-release_url() {  # archive
+release_url() {  # archive [release]
   local name=${1//+/%2B}
-  echo "https://github.com/llvm/llvm-project/releases/download/llvmorg-$llvm_release/$name"
+  echo "https://github.com/llvm/llvm-project/releases/download/llvmorg-${2:-$llvm_release}/$name"
 }
 
 # Extracts a release archive into a directory, leaving out the static
@@ -205,7 +208,7 @@ setup_windows() {
 
 setup_macos() {
   llvm_from=release
-  download "$(release_url "$macos_archive")" "$RUNNER_TEMP/$macos_archive" "$macos_sha256"
+  download "$(release_url "$macos_archive" "$macos_release")" "$RUNNER_TEMP/$macos_archive" "$macos_sha256"
   extract "$RUNNER_TEMP/$macos_archive" "$RUNNER_TEMP/llvm" gtar .a
   # The plugins load the system's libc++, so they are compiled against the
   # SDK's libc++ headers. Clang would take the newer headers that come with
