@@ -9,10 +9,10 @@
 # The patches of patches/, applied to the submodules when CMake configures, so
 # that every build has them. They are for the faults that ADLplug-Next finds in
 # the libraries and the framework it ships, the sanitizers' among them: the
-# fault is fixed rather than left alone, and the patch is offered upstream. A
-# patch goes away once it is upstream and the submodule has moved on. The one
-# that fixes nothing, which gives ADLplug-Next's own OPL3 core its number in
-# libADLMIDI (sources/opl3/core), stays.
+# fault is fixed rather than left alone, and it is reported upstream. A patch
+# goes away once upstream has fixed the fault and the submodule has moved on.
+# The one that fixes nothing, which gives ADLplug-Next's own OPL3 core its
+# number in libADLMIDI (sources/opl3/core), stays.
 #
 # Configuring twice is not an error: a patch that is already in place is left
 # alone. Editing one makes CMake configure again.

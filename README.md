@@ -294,9 +294,9 @@ has to differ can inherit one in a `CMakeUserPresets.json` of its own.
 
 Configuring also applies the patches of `patches/` to the submodules, so that
 every build has them. They are ADLplug-Next's fixes for faults it has found in
-the libraries and in JUCE, which it ships; each one is offered to the project
-it came from, and goes away once it is there. The submodules are changed by this, as `git
-status` shows.
+the libraries and in JUCE, which it ships; each fault is reported to the
+project it came from, and its patch goes away once the project has fixed it.
+The submodules are changed by this, as `git status` shows.
 
 An option chooses whether ADLplug-Next or OPNplug-Next is built:
 - to build the OPL3 variant (ADLplug-Next), set the option `ADLplug_CHIP` to
