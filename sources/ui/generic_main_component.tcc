@@ -716,7 +716,7 @@ void Generic_Main_Component<T>::build_chip_menu(PopupMenu &menu)
     const Emulator_Defaults &defaults = get_emulator_defaults();
     const std::vector<Image> &images = emulator_icons_->images;
 
-    // The default core first, which for ADLplug-Next is its own and for
+    // The default core first, which for ADLplug-Next is DOSBox's OPL3 and for
     // OPNplug-Next MAME's YM2612, first by its number anyway, and then the others
     // in the order of their numbers, which is the library's. An item's id is the
     // core's number and one wherever it stands (apply_chip_menu_choice), so the

@@ -392,6 +392,7 @@ jobs:
               -DUSE_NUKED_EMULATOR=OFF -DUSE_OPAL_EMULATOR=OFF -DUSE_JAVA_EMULATOR=OFF
               -DUSE_ESFMU_EMULATOR=OFF -DUSE_MAME_EMULATOR=OFF -DUSE_YMFM_EMULATOR=OFF
               -DUSE_NUKED_OPL2_LLE_EMULATOR=OFF -DUSE_NUKED_OPL3_LLE_EMULATOR=OFF
+              -DUSE_ADLPLUG_OPL3_EMULATOR=OFF
           - preset: opn-debug
             without: the optional cores
             options: >-

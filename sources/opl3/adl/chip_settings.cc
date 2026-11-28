@@ -36,8 +36,9 @@ Emulator_Defaults make_emulator_defaults()
     for (const std::string &choice : choices)
         defaults.choices.add(choice);
 
-    // ADLplug-Next's own core, which every build has (see cmake/ADLMIDI.cmake).
-    defaults.default_index = static_cast<unsigned>(ADLMIDI_EMU_ADLPLUG_OPL3);
+    // DOSBox, which every build has: the measurer runs on it as well (see
+    // cmake/ADLMIDI.cmake).
+    defaults.default_index = static_cast<unsigned>(ADLMIDI_EMU_DOSBOX);
     assert(defaults.is_built(defaults.default_index));
 
     return defaults;

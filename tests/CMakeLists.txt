@@ -37,9 +37,11 @@ set(ADLplug_UNIT_TEST_SOURCES
   "unit/utility_tests.cc")
 if(ADLplug_CHIP STREQUAL "OPL3")
   list(APPEND ADLplug_UNIT_TEST_SOURCES "unit/opl3_tests.cc")
-  # ADLplug-Next's own OPL3 core, which every build of ADLplug-Next has
-  # (cmake/ADLMIDI.cmake) and the library links in (cmake/OPL3Core.cmake).
-  list(APPEND ADLplug_UNIT_TEST_SOURCES "unit/opl3_core_tests.cc")
+  # ADLplug-Next's own OPL3 core, where the build has it, which the library
+  # links in then (cmake/OPL3Core.cmake).
+  if(USE_ADLPLUG_OPL3_EMULATOR)
+    list(APPEND ADLplug_UNIT_TEST_SOURCES "unit/opl3_core_tests.cc")
+  endif()
 endif()
 
 # The plugin's own sources under test, compiled again here against JUCE's core
@@ -254,7 +256,7 @@ file(MAKE_DIRECTORY "${render_out}")
 
 set(sequence 20 5000)   # seconds, and milliseconds of warm-up
 if(ADLplug_CHIP STREQUAL "OPL3")
-  set(default_emulator "ADLplug-Next OPL3")
+  set(default_emulator "DOSBox 0.74-r4111 OPL3")
 else()
   set(default_emulator "MAME YM2612")
 endif()

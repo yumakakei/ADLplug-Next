@@ -53,11 +53,17 @@ fi
 # test fails where the core takes the C++ pass in a build that has a pass
 # written by hand for it to take (tests/unit/opl3_core_tests.cc), but CTest
 # shows the output of a test that passed only for the presets that ask for all
-# of it, so it is run again here on its own, for the log.
+# of it, so it is run again here on its own, for the log. A build that leaves
+# the core out, as one of CI's does, has no such test, and the presets take a
+# run that finds no test for a failure.
 case $preset in
   adl-*)
-    echo "== ADLplug-Next OPL3's pass"
-    ctest --preset "$preset" --tests-regex '^unit\.opl3_core_takes_a_hand_written_pass$' --verbose || status=$?
+    if grep -qixE 'USE_ADLPLUG_OPL3_EMULATOR:BOOL=(on|yes|true|y|1)' "$build/CMakeCache.txt"; then
+      echo "== ADLplug-Next OPL3's pass"
+      ctest --preset "$preset" --tests-regex '^unit\.opl3_core_takes_a_hand_written_pass$' --verbose || status=$?
+    else
+      echo "== ADLplug-Next OPL3's pass: this build leaves the core out"
+    fi
     ;;
 esac
 
