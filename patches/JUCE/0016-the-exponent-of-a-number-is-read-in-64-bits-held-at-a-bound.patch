@@ -1,0 +1,49 @@
+SPDX-FileCopyrightText: Raw Material Software Limited
+SPDX-FileCopyrightText: 2026 Yuma Kakei <yumasansansan@gmail.com>
+SPDX-License-Identifier: AGPL-3.0-only
+
+The exponent of a number is read in 64 bits, held at a bound
+
+CharacterFunctions::readDoubleValue() reads the digits of an exponent into an int, exponent = (exponent * 10) + digit, which overflows, undefined behaviour, once they pass 2^31 - 1: a number such as 1e2222222222 is enough, as String::getDoubleValue() and XmlElement::getDoubleAttribute() hand it on. JUCE 9.0.6 reads it the same, and so does its develop branch at 3306d6b1c2 (2026-11-27). It is reported upstream as juce-framework/JUCE#1804 (2026-11-13), with the sum after the loop, which overflows the same int when the digits before the point beyond the eighteen kept add to an exponent that only just fits (12345678901234567890123e2147483647).
+
+What found it is the undefined-behaviour sanitizer, in ADLplug-Next's fuzz target of a saved state (fuzz/state.cc), on an input of 484 bytes, every day since 2026-11-14: 222222222 * 10 cannot be represented in type 'int'.
+
+The digits are read into an int64 now, held at 10^12. The text's length is an int, so its digits before the point add less than 2^31 to the exponent, and every exponent from 10^12 up comes to the same infinity, or the same zero, that the exponent written out would; an exponent below 10^12 is the number it was, so a text that did not overflow reads as it did. The sum with the digits before the point and the tests against the exponents a double holds are in 64 bits as well, and what is written into the text for strtod is the exponent of at most three digits that they leave.
+
+This is ADLplug-Next's own patch, applied to the submodule by cmake/Patches.cmake when CMake configures, and it goes away once the change is upstream.
+
+diff --git a/modules/juce_core/text/juce_CharacterFunctions.h b/modules/juce_core/text/juce_CharacterFunctions.h
+index 55024acbf0..5d6194d6bc 100644
+--- a/modules/juce_core/text/juce_CharacterFunctions.h
++++ b/modules/juce_core/text/juce_CharacterFunctions.h
+@@ -366,7 +366,11 @@ public:
+                     break;
+             }
+ 
+-            int exponent = 0;
++            // The exponent's digits in 64 bits, held at 10^12 once they pass it:
++            // the text's length is an int, so its digits before the point add less
++            // than 2^31 to the exponent, and every exponent from 10^12 on comes to
++            // the same infinity or zero. An int, as they were, overflowed past 2^31.
++            int64 exponent = 0;
+             const auto startOfExponentDigits = text;
+ 
+             while (text.isDigit())
+@@ -374,7 +378,7 @@ public:
+                 auto digit = (int) text.getAndAdvance() - '0';
+ 
+                 if (digit != 0 || exponent != 0)
+-                    exponent = (exponent * 10) + digit;
++                    exponent = jmin ((int64) 1000000000000, (exponent * 10) + digit);
+             }
+ 
+             if (text == startOfExponentDigits)
+@@ -395,7 +399,7 @@ public:
+                 return isNegative ? -inf : inf;
+             }
+ 
+-            writeExponentDigits (exponent, writePtr);
++            writeExponentDigits ((int) exponent, writePtr);
+         }
+         else if (extraExponent > 0)
+         {

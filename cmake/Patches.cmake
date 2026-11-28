@@ -97,6 +97,8 @@ adlplug_patch("thirdparty/JUCE"
   "patches/JUCE/0014-a-negative-float-written-into-24-bits-of-32-goes-through-a-signed-integer.patch")
 adlplug_patch("thirdparty/JUCE"
   "patches/JUCE/0015-a-string-of-the-x-settings-is-read-as-utf-8.patch")
+adlplug_patch("thirdparty/JUCE"
+  "patches/JUCE/0016-the-exponent-of-a-number-is-read-in-64-bits-held-at-a-bound.patch")
 adlplug_patch("thirdparty/libADLMIDI"
   "patches/libADLMIDI/0001-models-the-frequency-models-stay-inside-their-tables.patch")
 adlplug_patch("thirdparty/libADLMIDI"
@@ -117,6 +119,8 @@ adlplug_patch("thirdparty/libADLMIDI"
   "patches/libADLMIDI/0009-nuked-cqm-the-phase-counts-in-the-unsigned-type-it-is-kept-in.patch")
 adlplug_patch("thirdparty/libADLMIDI"
   "patches/libADLMIDI/0010-opal-the-vibrato-is-scaled-by-the-octave-without-shifting-a-negative.patch")
+adlplug_patch("thirdparty/libADLMIDI"
+  "patches/libADLMIDI/0011-a-note-of-a-blank-instrument-records-what-a-note-that-sounds-records.patch")
 adlplug_patch("thirdparty/libOPNMIDI"
   "patches/libOPNMIDI/0001-the-resampler-runs-the-chip-at-the-rate-asked-for.patch")
 adlplug_patch("thirdparty/libOPNMIDI"
@@ -133,3 +137,5 @@ adlplug_patch("thirdparty/libOPNMIDI"
   "patches/libOPNMIDI/0007-a-generation-writes-doubles-through-pointers-to-doubles.patch")
 adlplug_patch("thirdparty/libOPNMIDI"
   "patches/libOPNMIDI/0008-ymfm-the-licence-file-beside-the-code.patch")
+adlplug_patch("thirdparty/libOPNMIDI"
+  "patches/libOPNMIDI/0009-a-note-of-a-blank-instrument-records-what-a-note-that-sounds-records.patch")

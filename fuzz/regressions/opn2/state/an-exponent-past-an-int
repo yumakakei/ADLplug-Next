@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ADLMIDI-state>
+  <bank>
+   wel" val="1"/>
+    <VALUE name="lfo_enable" val="1"/>
+    <VALUE name="lfo_frequency" val="3"/>
+  </global>
+  <common>
+    <VALUE name="bank_title" val="Seed"/>
+    <VALUE name="part" val="0"/>
+    <VALUE name="master_volume" val="2222222222222222222222222e2222222222222222222222222222222rhythm_/ode2222222222222222222222222222222222222222222222222222wave22222222222222222222222222221"/>
+  </common>
+</ADLMIDI-state>

@@ -1,0 +1,36 @@
+SPDX-FileCopyrightText: 2017-2026 Vitaly Novichkov <admin@wohlnet.ru>
+SPDX-FileCopyrightText: 2026 Yuma Kakei <yumasansansan@gmail.com>
+SPDX-License-Identifier: LGPL-2.1-or-later
+
+A note of a blank instrument records what a note that sounds records
+
+libOPNMIDI's realTime_NoteOn() is the same code as libADLMIDI's here. It inserts a dummy note for an instrument that the bank marks as blank (Flag_NoSound), so that the note is there to be released, and sets isBlank, isOnExtendedLifeTime, ttl, ains and chip_channels_count on it. The NoteInfo that MIDIchannel::create_activenote() inserts is a copy of a local one whose note alone is set, and NoteInfo initialises none of its members, so vol, vibrato, noteTone, currentTone, glideRate, midiins and isPercussion hold whatever that local's bytes held, and the dummy is read like any note: calculateChipChannelGoodness() finds the note of a chip channel's user by its number on its MIDI channel, and a dummy of that number, where the note that played there has gone, is what it finds and asks whether it is percussion; updateGlide(), on a MIDI channel with a gliding note, reads noteTone, currentTone and glideRate of every note the channel holds and makes an int64_t of what currentTone comes to.
+
+What found it is the undefined-behaviour sanitizer, in ADLplug-Next's fuzz target of what a host does, in libADLMIDI, whose note-on is the same: the load of a bool whose byte was neither 0 nor 1 at the goodness's s += info.isPercussion ? 50 : 0, every day since 2026-11-12. No input has reached it in libOPNMIDI yet; the same patch is in patches/libADLMIDI.
+
+The dummy records now what a note that sounds records further on, of what the note-on has worked out by then: vol, vibrato, noteTone, currentTone, glideRate, midiins and isPercussion. It still holds no chip channel, so nothing it records reaches a chip; the goodness sees percussion where the note is percussion, and a glide finds the dummy at its tone with the rate of a note that does not glide, HUGE_VAL, as noteOn sets for a note that sounds.
+
+This is ADLplug-Next's own patch, applied to the submodule by cmake/Patches.cmake when CMake configures, and it goes away once the change is upstream.
+
+diff --git a/src/opnmidi_midiplay.cpp b/src/opnmidi_midiplay.cpp
+index 051a033..03fa5fc 100644
+--- a/src/opnmidi_midiplay.cpp
++++ b/src/opnmidi_midiplay.cpp
+@@ -498,6 +498,17 @@ bool OPNMIDIplay::realTime_NoteOn(uint8_t channel, uint8_t note, uint8_t velocit
+ 
+         MIDIchannel::notes_iterator i = midiChan.ensure_create_activenote(note);
+         MIDIchannel::NoteInfo &dummy = i->value;
++        // What a note that sounds records below, of what this note-on has
++        // worked out by now: the dummy is found and read as any note is (the
++        // goodness of a chip channel asks whether the note on it is percussion,
++        // a glide reads the rate), and a new NoteInfo holds nothing yet.
++        dummy.vol = velocity;
++        dummy.vibrato = midiChan.noteAftertouch[note];
++        dummy.noteTone = static_cast<int16_t>(tone);
++        dummy.currentTone = tone;
++        dummy.glideRate = HUGE_VAL;
++        dummy.midiins = midiins;
++        dummy.isPercussion = isPercussion;
+         dummy.isBlank = true;
+         dummy.isOnExtendedLifeTime = false;
+         dummy.ttl = 0;
