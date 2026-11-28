@@ -27,4 +27,4 @@
 	url = https://github.com/Wohlstand/OPN2BankEditor.git
 [submodule "thirdparty/MediaPerch"]
 	path = thirdparty/MediaPerch
-	url = https://github.com/yumasansansan/MediaPerch.git
+	url = https://github.com/yumakakei/MediaPerch.git

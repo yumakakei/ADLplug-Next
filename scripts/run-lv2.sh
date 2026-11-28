@@ -19,4 +19,4 @@ absdir() {
 
 build_location="`dirname "$0"`/../build"
 export LV2_PATH=`absdir "$build_location/lv2"`
-exec "$JALV" "https://github.com/yumasansansan/ADLplug-Next#ADLplug-Next"
+exec "$JALV" "https://github.com/yumakakei/ADLplug-Next#ADLplug-Next"

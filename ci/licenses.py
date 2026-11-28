@@ -47,7 +47,7 @@ thirdparty/
 
 The instrument banks keep their own terms, which <plugin>-banks.txt beside
 this directory gives. The source code, with the third-party code in
-thirdparty/, is at https://github.com/yumasansansan/ADLplug-Next.
+thirdparty/, is at https://github.com/yumakakei/ADLplug-Next.
 """
 
 

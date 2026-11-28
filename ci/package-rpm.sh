@@ -87,7 +87,7 @@ Version: $version
 Release: 1
 Summary: $summary
 License: GPL-3.0-only AND AGPL-3.0-only
-URL: https://github.com/yumasansansan/ADLplug-Next
+URL: https://github.com/yumakakei/ADLplug-Next
 Packager: Yuma Kakei <yumasansansan@gmail.com>
 # The libraries that JUCE opens at run time for its windows
 # (juce_XSymbols_linux.h), which rpm cannot find in the binaries.

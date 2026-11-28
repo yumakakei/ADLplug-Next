@@ -22,9 +22,9 @@ set(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "Architectures to build for on 
 # The version comes from the git history (cmake/Version.cmake).
 include(Version)
 project(ADLplug VERSION "${ADLplug_VERSION}" LANGUAGES C CXX)
-set(PROJECT_VENDOR "DyTect")
+set(PROJECT_VENDOR "Yuma Kakei")
 set(PROJECT_CONTACT "Yuma Kakei <yumasansansan@gmail.com>")
-set(PROJECT_HOMEPAGE "https://github.com/yumasansansan/ADLplug-Next")
+set(PROJECT_HOMEPAGE "https://github.com/yumakakei/ADLplug-Next")
 # The version and the version to show, for the scripts that pack the builds
 # (ci/package.sh).
 file(CONFIGURE OUTPUT "version.txt" CONTENT "${ADLplug_VERSION}\n${ADLplug_VERSION_DISPLAY}\n")
@@ -649,7 +649,7 @@ include(PGO)
 # extensions of AdlplugAudioProcessor), so that hosts which support it open
 # projects that used those. Audio Unit and LV2 hosts see other plugins.
 
-set(ADLplug_MANUFACTURER_CODE "DyTc")
+set(ADLplug_MANUFACTURER_CODE "YmKk")
 set(ADLplug_UPSTREAM_MANUFACTURER "Jean Pierre Cimalando")
 set(ADLplug_UPSTREAM_MANUFACTURER_CODE "JPCm")
 if(ADLplug_CHIP STREQUAL "OPL3")
@@ -664,7 +664,7 @@ else()
   message(FATAL_ERROR "unsupported chip ${ADLplug_CHIP}")
 endif()
 set(ADLplug_LV2URI "${PROJECT_HOMEPAGE}#${ADLplug_NAME}")
-set(ADLplug_BUNDLE_ID "io.github.yumasansansan.${ADLplug_NAME}")
+set(ADLplug_BUNDLE_ID "io.github.yumakakei.${ADLplug_NAME}")
 
 # The emulator cores of the chip (cmake/Cores.cmake), for the tests and for the
 # training of profile-guided optimisation.

@@ -36,18 +36,14 @@ The emulations and the drivers are provided by [libADLMIDI](https://github.com/W
 - [x] response to the System Exclusive messages (the MIDI messages meant for a particular kind of device) that reset the synthesizer to GM, GS or XG and that set the master volume
 - [x] ability to synthesize entire MIDI files out of the box
 
-ADLplug-Next: DyTect ([yumasansansan](https://github.com/yumasansansan) on GitHub)  
+ADLplug-Next: Yuma Kakei ([yumakakei](https://github.com/yumakakei) on GitHub)  
 Upstream ADLplug (the original that ADLplug-Next modifies): [Jean Pierre Cimalando](https://github.com/jpcima), author; contributors [Olivier Humbert](https://github.com/trebmuh), [Christopher Arndt](https://github.com/SpotlightKid), [Bruce Sutherland](https://github.com/bsutherland), [David Runge](https://github.com/dvzrv), [Jérémy Frey](https://github.com/jfrey-xx)
 
 The choice of how a channel is taken for a new note comes from the ADLplug fork of [Vitaly Novichkov (Wohlstand)](https://github.com/Wohlstand), who wrote libADLMIDI and libOPNMIDI as well.
 
-DyTect is the artist and engineer name of Yuma Kakei, who is yumasansansan on
-GitHub. Yuma Kakei is the real name, which the KDE project knows too, and
-which the copyright lines of ADLplug-Next's code carry.
-
 ## Development builds
 
-[![CI](https://github.com/yumasansansan/ADLplug-Next/actions/workflows/ci.yml/badge.svg)](https://github.com/yumasansansan/ADLplug-Next/actions/workflows/ci.yml)
+[![CI](https://github.com/yumakakei/ADLplug-Next/actions/workflows/ci.yml/badge.svg)](https://github.com/yumakakei/ADLplug-Next/actions/workflows/ci.yml)
 
 Every push and pull request to the repository is built by GitHub Actions
 (GitHub's service that builds and tests automatically) on Windows, Linux and
@@ -59,7 +55,7 @@ A push to the `main` branch also packages the Release builds, makes Release
 builds for x86-64 CPUs with AVX-512 as well, and builds the rpm packages and
 the builds that leave some emulator cores (the programs that recreate the sound
 chips) out. When every job has passed, the
-[Nightly](https://github.com/yumasansansan/ADLplug-Next/releases/tag/nightly)
+[Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly)
 pre-release (the latest development version, ahead of a proper release) is
 replaced. Archives for each system are made, and packages for Ubuntu and for
 RHEL, AlmaLinux and openSUSE (see [Installing](#installing)).
@@ -75,7 +71,7 @@ plugin whose minor number is 0 for an experimental one.
 ## Installing
 
 Each archive of the
-[Nightly](https://github.com/yumasansansan/ADLplug-Next/releases/tag/nightly)
+[Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly)
 pre-release (zip, tar.xz) has both plugins, ADLplug-Next and OPNplug-Next.
 Every x86-64 build needs a CPU with AVX2 (x86-64-v3): Intel from Haswell (2013)
 on and AMD from Zen (2017) on, which as of 2026 is most CPUs from about the last
@@ -277,7 +273,7 @@ Install the required dependencies (the software the build needs):
 Run these commands to build ADLplug-Next:
 
 ```
-git clone --recursive https://github.com/yumasansansan/ADLplug-Next.git
+git clone --recursive https://github.com/yumakakei/ADLplug-Next.git
 cd ADLplug-Next
 cmake --preset adl-release     # opn-release to build OPNplug-Next; *-relwithdebinfo and *-debug are for debugging
 cmake --build --preset adl-release     # likewise
@@ -698,7 +694,7 @@ software licenses, and the strongest of those governs the whole.
 
 Code written for ADLplug-Next — new files, and the changes made to files that
 came from ADLplug — is licensed under **GPLv3-or-later** (GPLv3 or any later
-version). Its copyright holder is Yuma Kakei, yumasansansan on GitHub.
+version). Its copyright holder is Yuma Kakei, yumakakei on GitHub.
 
 The parts developed for the original ADLplug remain available from their
 authors under the **Boost Software License 1.0** (see `LICENSES/BSL-1.0.txt`),

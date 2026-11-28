@@ -41,15 +41,15 @@ About_Component::About_Component ()
     //[/Constructor_pre]
 
     hyperlinkButton = std::make_unique<HyperlinkButton> (TRANS("Home page"),
-                                                URL ("https://github.com/yumasansansan/ADLplug-Next"));
+                                                URL ("https://github.com/yumakakei/ADLplug-Next"));
     addAndMakeVisible (hyperlinkButton.get());
-    hyperlinkButton->setTooltip (TRANS("https://github.com/yumasansansan/ADLplug-Next"));
+    hyperlinkButton->setTooltip (TRANS("https://github.com/yumakakei/ADLplug-Next"));
     hyperlinkButton->setButtonText (TRANS("Home page"));
 
     hyperlinkButton->setBounds (8, 56, 88, 24);
 
     label = std::make_unique<Label> ("new label",
-                            TRANS("This program is free software, developed by DyTect (Yuma Kakei)\n"
+                            TRANS("This program is free software, developed by Yuma Kakei\n"
                             "from OPNplug by Jean Pierre Cimalando.\n"
                             "Many thanks to the people who make this program possible."));
     addAndMakeVisible (label.get());

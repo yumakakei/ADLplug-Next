@@ -30,26 +30,24 @@ SPDX-License-Identifier: BSL-1.0 AND GPL-3.0-or-later
 - [x] システムエクスクルーシブ（特定の機種向けの MIDI メッセージ）への対応（GM・GS・XG へのリセットと，マスターボリュームの設定）
 - [x] MIDI ファイル全体を，そのまま合成できる機能
 
-ADLplug-Next: DyTect（GitHub アカウント: [yumasansansan](https://github.com/yumasansansan)）  
+ADLplug-Next: Yuma Kakei（GitHub アカウント: [yumakakei](https://github.com/yumakakei)）  
 アップストリーム（改造元）の ADLplug: 作者 [Jean Pierre Cimalando](https://github.com/jpcima)，貢献者 [Olivier Humbert](https://github.com/trebmuh)，[Christopher Arndt](https://github.com/SpotlightKid)，[Bruce Sutherland](https://github.com/bsutherland)，[David Runge](https://github.com/dvzrv)，[Jérémy Frey](https://github.com/jfrey-xx)
 
 新しい音にチャンネルをどう割り当てるかの選択は，[Vitaly Novichkov（Wohlstand）氏](https://github.com/Wohlstand)による ADLplug のフォークから取り込んだものです．libADLMIDI と libOPNMIDI も同氏によるものです．
 
-DyTect は，Yuma Kakei（GitHub では yumasansansan）のアーティスト名・エンジニア名です．Yuma Kakei は本名で，KDE プロジェクトでもこの名前で知られており，ADLplug-Next のコードの著作権表示にもこの名前が記されています．
-
 ## 開発版ビルド
 
-[![CI](https://github.com/yumasansansan/ADLplug-Next/actions/workflows/ci.yml/badge.svg)](https://github.com/yumasansansan/ADLplug-Next/actions/workflows/ci.yml)
+[![CI](https://github.com/yumakakei/ADLplug-Next/actions/workflows/ci.yml/badge.svg)](https://github.com/yumakakei/ADLplug-Next/actions/workflows/ci.yml)
 
 リポジトリへのすべての push とプルリクエストは，GitHub Actions（GitHub 上で自動的にビルドやテストを行う仕組み）によって，Windows，Linux，macOS 上で，Debug と Release の両方でビルドされます．x86-64（Intel・AMD の 64 ビット CPU）向けのビルドは AVX2 に対応した CPU 向けで，macOS 向けのビルドは Apple Silicon（M1 以降）向けです．
 
-`main` ブランチへの push では，加えて Release ビルドのパッケージ化，AVX-512 に対応した x86-64 CPU 向けの Release ビルド，rpm パッケージのビルド，一部のエミュレータコア（音源チップを再現するプログラム）を除いたビルドが行われます．すべてのジョブが成功すると，[Nightly](https://github.com/yumasansansan/ADLplug-Next/releases/tag/nightly) プレリリース（正式リリース前の，最新の開発版）が置き換えられます．各システム向けのアーカイブと，Ubuntu 向け，および RHEL・AlmaLinux・openSUSE 向けのパッケージが生成されます（[インストール方法](#インストール方法) を参照）．
+`main` ブランチへの push では，加えて Release ビルドのパッケージ化，AVX-512 に対応した x86-64 CPU 向けの Release ビルド，rpm パッケージのビルド，一部のエミュレータコア（音源チップを再現するプログラム）を除いたビルドが行われます．すべてのジョブが成功すると，[Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly) プレリリース（正式リリース前の，最新の開発版）が置き換えられます．各システム向けのアーカイブと，Ubuntu 向け，および RHEL・AlmaLinux・openSUSE 向けのパッケージが生成されます（[インストール方法](#インストール方法) を参照）．
 
 最初のリリースは 2.2.0 の予定で，それまでのバージョンは 2.1.N です．N は，1.99.N と番号を付けていたビルドの最後（1.99.99）以降の，`main` ブランチのコミットの数で，255 を超えると 2.3.N，2.5.N…と続きます．プラグインには，コミットの日時（UTC）とハッシュも，`2.1.N+YYYYMMDD.HHMM.git<hash>` のように表示されます．マイナーバージョン（真ん中の数）が奇数のものは開発版です．最初のリリースが 2.0.0 でないのは，LV2 のホスト（プラグインを読み込むソフト）が，マイナーバージョンが 0 のプラグインを実験的なものとして扱うためです．
 
 ## インストール方法
 
-[Nightly](https://github.com/yumasansansan/ADLplug-Next/releases/tag/nightly) プレリリースのアーカイブファイル（zip，tar.xz など）には，ADLplug-Next／OPNplug-Next の，両方のプラグインが入っています．x86-64 向けのビルドには，すべて AVX2（x86-64-v3）に対応した CPU が必要です（Intel は Haswell（2013 年）以降，AMD は Zen（2017 年）以降で，2026 年現在で，およそ 10 年以内の CPU は，おおむね対応しています）．名前に `avx512`，`amd64v4`，`x86_64_v4` を含むビルドは，さらに AVX-512（x86-64-v4）に対応した CPU 向けで，その 512 ビットの幅をすべて使います（Intel の Core プロセッサの Ice Lake，Tiger Lake，Rocket Lake（2019〜2021 年），Skylake-SP（2017 年）以降の Intel のサーバー向けプロセッサの多く，AMD の Zen 4（2022 年）以降が対応しています．Intel の Core プロセッサのうち，Alder Lake（2021 年）から Arrow Lake までは対応していません）．それらの CPU や，対応しているかどうか分からないときは，名前に `avx2`，`amd64v3`，`x86_64_v3` を含むビルドを使ってください．ビルドが必要とする命令に対応していない CPU では，DAW などのホスト（プラグインを読み込むソフト）が，プラグインをスキャンする段階でもクラッシュします．
+[Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly) プレリリースのアーカイブファイル（zip，tar.xz など）には，ADLplug-Next／OPNplug-Next の，両方のプラグインが入っています．x86-64 向けのビルドには，すべて AVX2（x86-64-v3）に対応した CPU が必要です（Intel は Haswell（2013 年）以降，AMD は Zen（2017 年）以降で，2026 年現在で，およそ 10 年以内の CPU は，おおむね対応しています）．名前に `avx512`，`amd64v4`，`x86_64_v4` を含むビルドは，さらに AVX-512（x86-64-v4）に対応した CPU 向けで，その 512 ビットの幅をすべて使います（Intel の Core プロセッサの Ice Lake，Tiger Lake，Rocket Lake（2019〜2021 年），Skylake-SP（2017 年）以降の Intel のサーバー向けプロセッサの多く，AMD の Zen 4（2022 年）以降が対応しています．Intel の Core プロセッサのうち，Alder Lake（2021 年）から Arrow Lake までは対応していません）．それらの CPU や，対応しているかどうか分からないときは，名前に `avx2`，`amd64v3`，`x86_64_v3` を含むビルドを使ってください．ビルドが必要とする命令に対応していない CPU では，DAW などのホスト（プラグインを読み込むソフト）が，プラグインをスキャンする段階でもクラッシュします．
 
 - Windows 11 以降（x86-64）: zip アーカイブを展開してください．プラグインとスタンドアロンのプログラムを動かすには，x64 用の [Microsoft Visual C++ 再頒布可能パッケージ](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist) が必要です．プラグイン（名前が `.vst3` などで終わるフォルダ）は，フォルダごと次の場所にコピーしてください．
   - `.vst3`: `C:\Program Files\Common Files\VST3`
@@ -177,7 +175,7 @@ ADLplug-Next は Windows 11 以降（AVX2 に対応した x86-64），Ubuntu 26.
 以下のコマンドを実行すると，ADLplug-Next がビルドされます．
 
 ```
-git clone --recursive https://github.com/yumasansansan/ADLplug-Next.git
+git clone --recursive https://github.com/yumakakei/ADLplug-Next.git
 cd ADLplug-Next
 cmake --preset adl-release     # OPNplug-Next をビルドする場合は opn-release を指定してください．*-relwithdebinfo，*-debug はデバッグ向けです．
 cmake --build --preset adl-release     # 上と同様です．
@@ -417,7 +415,7 @@ sudo cmake --install build/adl-release --prefix /usr/local
 
 ADLplug-Next は，全体として **GNU General Public License v3**（GPLv3）で配布されています（`LICENSE` を参照）．ADLplug-Next は，いくつかの異なる自由ソフトウェアライセンスのコードを組み合わせてできており，全体には，その中で最も制約の強いライセンスが適用されます．
 
-ADLplug-Next のために書かれたコード（新しいファイルと，ADLplug から来たファイルに加えた変更）は，**GPLv3-or-later**（GPLv3，またはそれ以降のバージョン）でライセンスされています．このコードの著作権者は，Yuma Kakei（GitHub では yumasansansan）です．
+ADLplug-Next のために書かれたコード（新しいファイルと，ADLplug から来たファイルに加えた変更）は，**GPLv3-or-later**（GPLv3，またはそれ以降のバージョン）でライセンスされています．このコードの著作権者は，Yuma Kakei（GitHub では yumakakei）です．
 
 元の ADLplug のために開発された部分は，引き続き，その作者から **Boost Software License 1.0**（`LICENSES/BSL-1.0.txt` を参照）の下で利用することができます．`sources/` にある Boost の表示は，このライセンスのことです．Boost Software License は GPL と両立するため，これらの部分は，表示をそのまま残せば，ADLplug-Next の一部として再配布することができます．
 
