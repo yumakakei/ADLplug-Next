@@ -40,9 +40,10 @@
 # compile commands, and ThinLTO in those of Release builds, whose every compile
 # and link option it lists (ci/flags.py). Then it builds, with every command
 # shown in full, those of the builds that the build starts included (the
-# instrumented build of profile-guided optimisation), and lists the artefacts,
-# the libraries the VST3 plugin links against and, on Linux, the newest version
-# it asks of the libraries of the system.
+# instrumented build of profile-guided optimisation); fails when the build left
+# scalar a loop that asks to be vectorized, which a Release build does without
+# stopping; and lists the artefacts, the libraries the VST3 plugin links against
+# and, on Linux, the newest version it asks of the libraries of the system.
 set -euo pipefail
 
 fuzz_only=0
@@ -206,7 +207,18 @@ if [ "$fuzz_only" -eq 1 ]; then
   exit 0
 fi
 
-VERBOSE=1 cmake --build --preset "$preset"
+# The loops over the lanes of ADLplug-Next's OPL3 core ask to be vectorized
+# (OPL3_VECTOR_LOOP in sources/opl3/core/core.cc), and a loop the compiler
+# cannot vectorize is a warning, which -Werror makes an error where the compiler
+# vectorizes. A Release build vectorizes when it links, in ThinLTO's backend,
+# where the warning is the linker's and nothing stops the build: the log is
+# kept, and the build fails on that warning here instead.
+log=build/$preset/build.log
+VERBOSE=1 cmake --build --preset "$preset" 2>&1 | tee "$log"
+if grep -E 'warning: .*loop not vectorized' "$log"; then
+  echo "error: the build left scalar a loop that asks to be vectorized (the lines above; a Release build has no line numbers to say which)" >&2
+  exit 1
+fi
 
 artefacts=build/$preset/ADLplug_artefacts
 echo "== artefacts"
