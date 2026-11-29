@@ -73,12 +73,12 @@ ADLplug-Next and OPNplug-Next are plugins separate from ADLplug and OPNplug. The
 
 ## Useful links
 
-- User Manual of ADLplug : [English :us:](http://jpcima.sdf1.org/software/documentation/ADLplug/manual/en/manual.html) [French :fr:](http://jpcima.sdf1.org/software/documentation/ADLplug/manual/fr/manual.html)
-- Packages of upstream ADLplug:
-  - LibraZiK-2 : [ADLplug :fr:](https://librazik.tuxfamily.org/doc2/logiciels/adlplug) [OPNplug :fr:](https://librazik.tuxfamily.org/doc2/logiciels/opnplug)
-  - Fedora Copr : [ycollet/linuxmao](https://copr.fedorainfracloud.org/coprs/ycollet/linuxmao/)
-  - Arch Linux AUR : [adlplug-git](https://aur.archlinux.org/packages/adlplug-git/) and [opnplug-git](https://aur.archlinux.org/packages/opnplug-git/)
-- Bank editor software (to edit instrument banks) : [OPL3](https://github.com/Wohlstand/OPL3BankEditor) and [OPN2](https://github.com/Wohlstand/OPN2BankEditor)
+- [Releases](https://github.com/yumakakei/ADLplug-Next/releases): the builds of ADLplug-Next and OPNplug-Next to download, among them the [Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly) pre-release
+- [Issues](https://github.com/yumakakei/ADLplug-Next/issues): to report a bug or suggest a change
+- Bank editors (programs that make and edit instrument banks): [OPL3 Bank Editor](https://github.com/Wohlstand/OPL3BankEditor) for ADLplug-Next and [OPN2 Bank Editor](https://github.com/Wohlstand/OPN2BankEditor) for OPNplug-Next
+- Upstream (the projects that ADLplug-Next comes from and builds on):
+  - [ADLplug](https://github.com/jpcima/ADLplug), the original that ADLplug-Next modifies. Its user manual, in [English](http://jpcima.sdf1.org/software/documentation/ADLplug/manual/en/manual.html) and [French](http://jpcima.sdf1.org/software/documentation/ADLplug/manual/fr/manual.html), was written for ADLplug 1.0: its instructions for installing and its list of emulators are out of date, and it knows nothing of what ADLplug-Next has added.
+  - [libADLMIDI](https://github.com/Wohlstand/libADLMIDI) and [libOPNMIDI](https://github.com/Wohlstand/libOPNMIDI), which provide the emulations and the drivers
 
 ## FM core characteristics
 
@@ -251,7 +251,7 @@ ctest --preset adl-debug
   - the messages the editor sends about the banks — load an instrument, make one, delete one, delete the bank, rename either, select a program: a slot that holds programs is a bank the plugin can show, no two slots are the same bank, a program counts as used exactly when the instrument in it is not blank, what the plugin tells the editor is what the plugin holds, and preparing the plugin again leaves the state it would save unchanged;
   - the small readers: the pack of banks the plugin carries, the fields that hold the names out of a bank file, and the configuration file. A bank the pack says it has is one that can be read and found again by name; a name stored in a field and read back stores again unchanged; and the values of a configuration file survive being saved and loaded.
 - Every fuzz target is also given an input far larger than a fuzzer would make: sixty-four mebibytes of zeros, of `0xff`, and of bytes from a generator. The size of what comes from outside is not the plugin's to choose — a bank file is as large as it is, and a host hands over the state of a project whole — so the programs make such an input up (`--made`), and nothing of that size is kept in the repository.
-- When [pluginval](https://github.com/Tracktion/pluginval) or [lv2lint](https://git.open-music-kontrollers.ch/~hp/lv2lint) (plugin validators) is on the `PATH` at configure time, it validates the VST3 or LV2 plugin as well.
+- When [pluginval](https://github.com/Tracktion/pluginval) or [lv2lint](https://www.ventosus.ch/lv2lint/) (plugin validators) is on the `PATH` at configure time, it validates the VST3 or LV2 plugin as well.
 
 The same fuzz targets can be built with [libFuzzer](https://llvm.org/docs/LibFuzzer.html), which makes up inputs of its own and keeps those that reach code that no input has reached before. It works on Linux, with the sanitizers; LLVM's libFuzzer for Windows cannot be linked with the plugins. For ADLplug-Next, for example:
 
@@ -377,7 +377,7 @@ The plugins go into `lib/vst3` and `lib/lv2` under that directory (`/usr/local/l
 - highlighted the keys played via MIDI input
 - made the program selection follow MIDI program change events
 - allowed to install into the GNU standard installation directories
-- we have been selected for the [Open Source Music FM Synthesizer Challenge](https://fmchallenge.osamc.de/fmsynths/)! :tada:
+- we have been selected for the [Open Source Music FM Synthesizer Challenge](https://web.archive.org/web/20200108204535/https://fmchallenge.osamc.de/fmsynths/)! :tada:
 
 **1.0.0.beta.1**
 

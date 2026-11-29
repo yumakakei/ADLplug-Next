@@ -73,12 +73,12 @@ ADLplug-Next と OPNplug-Next は，ADLplug や OPNplug とは別のプラグイ
 
 ## リンク集
 
-- ADLplug のユーザーマニュアル: [英語 :us:](http://jpcima.sdf1.org/software/documentation/ADLplug/manual/en/manual.html) [フランス語 :fr:](http://jpcima.sdf1.org/software/documentation/ADLplug/manual/fr/manual.html)
-- アップストリームの ADLplug のパッケージ:
-  - LibraZiK-2: [ADLplug :fr:](https://librazik.tuxfamily.org/doc2/logiciels/adlplug) [OPNplug :fr:](https://librazik.tuxfamily.org/doc2/logiciels/opnplug)
-  - Fedora Copr: [ycollet/linuxmao](https://copr.fedorainfracloud.org/coprs/ycollet/linuxmao/)
-  - Arch Linux AUR: [adlplug-git](https://aur.archlinux.org/packages/adlplug-git/) と [opnplug-git](https://aur.archlinux.org/packages/opnplug-git/)
-- バンクエディタ（音色バンクを編集するソフト）: [OPL3](https://github.com/Wohlstand/OPL3BankEditor) と [OPN2](https://github.com/Wohlstand/OPN2BankEditor)
+- [リリース](https://github.com/yumakakei/ADLplug-Next/releases): ADLplug-Next と OPNplug-Next のビルドの配布ページです．[Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly) プレリリースも，ここから入手できます．
+- [Issues](https://github.com/yumakakei/ADLplug-Next/issues): 不具合の報告や，改善の提案を受け付けています．
+- バンクエディタ（音色バンクを作ったり編集したりするソフト）: ADLplug-Next 向けの [OPL3 Bank Editor](https://github.com/Wohlstand/OPL3BankEditor) と，OPNplug-Next 向けの [OPN2 Bank Editor](https://github.com/Wohlstand/OPN2BankEditor)
+- アップストリーム（ADLplug-Next のもとになったソフトや，土台にしているライブラリ）:
+  - [ADLplug](https://github.com/jpcima/ADLplug): ADLplug-Next のもとになったプラグインです．ユーザーマニュアル（[英語](http://jpcima.sdf1.org/software/documentation/ADLplug/manual/en/manual.html)・[フランス語](http://jpcima.sdf1.org/software/documentation/ADLplug/manual/fr/manual.html)）は ADLplug 1.0 向けに書かれたものです．インストール方法とエミュレータの一覧は古くなっていて，ADLplug-Next で加わった機能も載っていません．
+  - [libADLMIDI](https://github.com/Wohlstand/libADLMIDI) と [libOPNMIDI](https://github.com/Wohlstand/libOPNMIDI): チップのエミュレーションとドライバを担うライブラリです．
 
 ## FM 音源コアの特徴
 
@@ -251,7 +251,7 @@ ctest --preset adl-debug
   - エディタがバンクについて送るメッセージ（楽器の読み込み・作成・削除，バンクの削除，楽器とバンクの名前の変更，プログラムの選択）については，次のことを確認します．プログラムを持つ枠がプラグインの表示できるバンクであること，同じバンクが 2 つの枠にないこと，中の楽器が空でないときだけプログラムが使用中とされること，プラグインがエディタに伝える内容がプラグインの持っている内容と一致すること，そしてプラグインを準備し直しても保存される状態が変わらないことです．
   - 小さな読み取り処理として，プラグインが内部に持つバンクのパック，バンクファイルの名前を収める固定長の欄，設定ファイルを扱います．パックに「ある」とされるバンクを実際に読み出して名前で見つけられること，欄に収めた名前を読み戻してもう一度収めても変わらないこと，設定ファイルの値が保存と読み込みを経ても変わらないことを確認します．
 - どの fuzz の対象にも，fuzz のツールが作るよりはるかに大きい入力（64 MiB のゼロ，`0xff`，擬似乱数のバイト列）を与えます．外から来る入力の大きさは，プラグインの側では選べないからです（バンクファイルはそのままの大きさで渡されますし，ホストはプロジェクトの状態をまとめて渡します）．この入力はプログラムの中で作るので（`--made`），その大きさのファイルはリポジトリに置いていません．
-- configure の時点で [pluginval](https://github.com/Tracktion/pluginval) や [lv2lint](https://git.open-music-kontrollers.ch/~hp/lv2lint)（プラグインの検証ツール）が `PATH` にあれば，これらのツールで VST3・LV2 プラグインも検証します．
+- configure の時点で [pluginval](https://github.com/Tracktion/pluginval) や [lv2lint](https://www.ventosus.ch/lv2lint/)（プラグインの検証ツール）が `PATH` にあれば，これらのツールで VST3・LV2 プラグインも検証します．
 
 これらの fuzz の対象は，[libFuzzer](https://llvm.org/docs/LibFuzzer.html) 付きでビルドすることもできます．libFuzzer は，入力を自動で作り出し，それまでどの入力も通らなかったコードに届いた入力を残していく fuzz のツールです．Linux で，サニタイザと組み合わせて使います（Windows 版の LLVM の libFuzzer は，プラグインとリンクできません）．ADLplug-Next の場合は，次のようにします．
 
@@ -377,7 +377,7 @@ sudo cmake --install build/adl-release --prefix /usr/local
 - MIDI 入力で演奏された鍵盤を，強調表示するよう変更
 - プログラムの選択が，MIDI のプログラムチェンジに追従するよう変更
 - GNU の標準のインストール先ディレクトリへのインストールに対応
-- [Open Source Music FM Synthesizer Challenge](https://fmchallenge.osamc.de/fmsynths/) に選ばれました！ :tada:
+- [Open Source Music FM Synthesizer Challenge](https://web.archive.org/web/20200108204535/https://fmchallenge.osamc.de/fmsynths/) に選ばれました！ :tada:
 
 **1.0.0.beta.1**
 

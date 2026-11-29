@@ -222,8 +222,8 @@ if(ADLplug_PLUGINVAL)
   set_tests_properties(format.vst3.pluginval PROPERTIES TIMEOUT 1800 LABELS "format;gui")
 endif()
 
-# lv2lint (https://git.open-music-kontrollers.ch/~hp/lv2lint) checks the LV2
-# bundle against the specification.
+# lv2lint (https://www.ventosus.ch/lv2lint/) checks the LV2 bundle against the
+# specification.
 find_program(ADLplug_LV2LINT lv2lint DOC "lv2lint, for the format tests")
 if(ADLplug_LV2LINT AND TARGET ADLplug_LV2)
   add_test(NAME format.lv2.lv2lint
