@@ -151,7 +151,7 @@ ADLplug-Next は，Windows 11 以降（AVX2 に対応した x86-64），Ubuntu 2
 - CMake 3.29 以降と Ninja
 - LLVM 22 または 23．具体的には，Clang，LLD，`llvm-ar`，`llvm-ranlib`，Windows ではさらに `llvm-rc` が必要です．プロファイルに基づく最適化（PGO）を行うには，`llvm-profdata` と compiler-rt のプロファイル用ランタイム（`libclang-rt-<version>-dev`）も必要です．これらはすべて同じバージョンでなければならず，configure の時点で確認されます．それ以外のバージョンの LLVM や，GCC，GNU binutils，MSVC の cl.exe や link.exe などでのビルドには対応していません．なお，CI（GitHub Actions による自動ビルド）では LLVM 23 を使っているので，LLVM 23 を推奨します．
 - Windows では，MSVC のライブラリと Windows SDK が必要です．どちらも Visual Studio（「C++ によるデスクトップ開発」）に含まれているので，Visual Studio をインストールしてください．Visual Studio 2026 を推奨します．
-- Linux では，ALSA，FreeType，Fontconfig，X11 の `-dev` パッケージが必要です．Ubuntu では，`libasound2-dev libfontconfig1-dev libfreetype-dev libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxrender-dev` をインストールしてください．
+- Linux では，libstdc++ のヘッダと，ALSA，FreeType，Fontconfig，X11 の `-dev` パッケージが必要です．libstdc++ はシステムの C++ 標準ライブラリで，プラグインもこれを使います．ヘッダは，ライブラリ本体と同じバージョンの GCC のものを入れてください．Ubuntu 26.04 では，`libstdc++-16-dev libasound2-dev libfontconfig1-dev libfreetype-dev libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxrender-dev` をインストールしてください．Ubuntu 26.04 の libstdc++ は GCC 16 のものですが，`libstdc++-16-dev` は入っていないことがあります．それより新しい Ubuntu では，`dpkg-query -W -f '${source:Package}\n' libstdc++6` で GCC のバージョンを確かめられます（26.04 では `gcc-16` と表示されます）．
 - macOS では，Xcode（SDK を使うため）と，LLVM の Clang と LLD（Xcode に付属する Apple のものではなく，LLVM のもの）が必要です．プラグインは macOS に入っている libc++ を使うので，LLVM に付属する libc++ のヘッダではなく，SDK の libc++ のヘッダでコンパイルしてください．CI での設定方法は，`ci/setup.sh` を参照してください．
 
 ### コンパイル
