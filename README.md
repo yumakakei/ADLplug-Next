@@ -149,7 +149,7 @@ ADLplug-Next supports Windows 11 or later (x86-64 with AVX2), Ubuntu 26.04 or la
 
 Install the required dependencies (the software the build needs):
 - CMake 3.29 or newer, and Ninja
-- LLVM 19 or newer, for C23 / C++23: Clang, LLD, `llvm-ar`, `llvm-ranlib`, on Windows `llvm-rc`, and for profile-guided optimisation `llvm-profdata` and the profile runtime of compiler-rt (`libclang-rt-<version>-dev`), all of one version. The configuration checks this before anything is built. GCC, GNU binutils and MSVC's `cl.exe` and `link.exe` are not supported. The CI (the automated builds on GitHub Actions) builds with LLVM 23, which is recommended.
+- LLVM 22 or 23: Clang, LLD, `llvm-ar`, `llvm-ranlib`, on Windows `llvm-rc`, and for profile-guided optimisation `llvm-profdata` and the profile runtime of compiler-rt (`libclang-rt-<version>-dev`), all of one version, which the configuration checks before anything is built. Other versions of LLVM are not supported, and neither are GCC, GNU binutils and MSVC's `cl.exe` and `link.exe`. The CI (the automated builds on GitHub Actions) builds with LLVM 23, which is recommended.
 - Windows: the MSVC libraries and the Windows SDK, which come with Visual Studio (Desktop development with C++); Visual Studio 2026 is recommended
 - Linux: development packages for ALSA, FreeType, Fontconfig and X11; on Ubuntu, `libasound2-dev libfontconfig1-dev libfreetype-dev libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxrender-dev`
 - macOS: Xcode, for the SDK, and LLVM's Clang and LLD, not Apple's that come with Xcode. The plugins use the libc++ of macOS, so compile with the SDK's libc++ headers, not the ones that come with LLVM (`ci/setup.sh` shows how the CI sets this up)
