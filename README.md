@@ -299,6 +299,25 @@ The plugins go into `lib/vst3` and `lib/lv2` under that directory (`/usr/local/l
 
 ### Change Log
 
+**2.2.0**
+
+The first release of ADLplug-Next, after the development builds numbered 1.99.N and 2.1.N. What changed from upstream ADLplug:
+
+- ADLplug-Next and OPNplug-Next are plugins of their own, with other names, maker and identifiers than ADLplug and OPNplug, so both can be installed. Their VST3 plugins open the projects saved with the VST2 and VST3 plugins of ADLplug and OPNplug, in a host that supports this, and they take over the settings of ADLplug or OPNplug when they have none of their own (see [Coming from ADLplug](#coming-from-adlplug)).
+- The formats are VST3, LV2, AU (macOS), AAX (with no PACE signature, so only Pro Tools Developer loads it) and standalone, with ASIO on Windows. VST2, the JACK standalone with its support of the Non Session Manager, and the 32-bit builds are gone.
+- The systems are Windows 11 or later, macOS 26 or later on Apple Silicon, and Linux, with packages for Ubuntu 26.04 or later and for RHEL, AlmaLinux 10 or later and openSUSE. The x86-64 builds need a CPU with AVX2, and builds for CPUs with AVX-512 are made as well.
+- Every emulator core of libADLMIDI and libOPNMIDI is built, the low-level ones that recreate a chip's circuits from die shots among them, and so is ADLplug-Next OPL3, a core of ADLplug-Next's own whose output is that of YMF262-LLE, sample for sample, fast enough for real time (see [FM core characteristics](#fm-core-characteristics)). A build can leave out any core but the default ones, and a project saved with a core that a build leaves out plays on that build's default core for the same chip.
+- The chip's own samples are converted to the host's rate by a filter of the plugin's own, set under *Resampling...* in the emulator menu and saved with the project (see [The chip's rate and the host's](#the-chips-rate-and-the-hosts)), and the sound goes from the chips to the host in double precision, and in the standalone up to the audio device.
+- A setting of the chip chooses how a channel of the chip is taken for a new note, which is what decides the note that gives way when every channel is busy.
+- The System Exclusive messages that reset the synthesizer to GM, GS or XG and that set the master volume now take effect; they did nothing before.
+- The instrument banks are made from those of the current libADLMIDI and libOPNMIDI when the plugins are built, and OPNplug-Next's include the GYB and GEMS banks among the examples of OPN2 Bank Editor; the banks of the grey zone are left out unless a build asks for them (see [Instrument banks](#instrument-banks)). *Bank information...* shows what each bank's sources say of it, such as its authors and its terms of use, and the MT-32 defaults, the volume models and the drum keys above 127 that banks hold are kept.
+- Fixed: the rhythm-mode drums of the DOSBox core sounded on both sides, louder than everything else, whatever their panning; a program change on a drum channel chose no kit; a panic left notes sounding where a note number was held more than once; an instrument's rhythm mode of 6 or 7 was lost from a saved project; and a number of chips that the library refused was kept all the same.
+- Many faults that fuzzing and the sanitizers found are fixed: in reading banks, instruments, projects and the configuration file, and in the emulator cores and JUCE, where the fixes are patches, reported to the projects they came from.
+- The editor and the standalone open faster, on Windows above all.
+- An LV2 host takes a 1.99.N bundle for a newer one than 2.2.0, so remove any 1.99.N bundle that you installed by hand.
+
+The entries below are upstream ADLplug's, up to the commit that ADLplug-Next starts from; *dev* is what upstream did after its release 1.0.2 and never released.
+
 **dev**
 
 - Fixed state reloading under certain plugin hosts
