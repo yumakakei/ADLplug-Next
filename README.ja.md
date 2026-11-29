@@ -15,7 +15,7 @@ SPDX-License-Identifier: BSL-1.0 AND GPL-3.0-or-later
 
 ## 紹介
 
-ADLplug-Next と OPNplug-Next は，音源チップ [OPL3](https://ja.wikipedia.org/wiki/YMF262) と [OPN2](https://ja.wikipedia.org/wiki/YM2612) を再現する FM シンセサイザプラグインです．Jean Pierre Cimalando 氏が開発した [ADLplug](https://github.com/jpcima/ADLplug) をもとに，改良を加えたものです．
+ADLplug-Next と OPNplug-Next は，音源チップ [OPL3](https://ja.wikipedia.org/wiki/YMF262) と [OPN2](https://ja.wikipedia.org/wiki/YM2612) を再現する FM シンセサイザプラグインです．Jean Pierre Cimalando 氏が開発した [ADLplug](https://github.com/jpcima/ADLplug) をもとに，改良を加えたものです．  
 チップのエミュレーションと，MIDI からチップを鳴らす処理（ドライバ）は，[libADLMIDI](https://github.com/Wohlstand/libADLMIDI) と [libOPNMIDI](https://github.com/Wohlstand/libOPNMIDI) によるものです．
 
 - [x] ソフトウェアで再現した YMF262／YM2612 チップを，複数同時に制御
@@ -437,5 +437,4 @@ GPLv3 の第 13 条は，GPLv3 の著作物と AGPLv3 の著作物を組み合�
 | `resources/ui/cores/ESFMu.png` | GNU LGPL v2.1+（ESFMu のリポジトリにあるロゴ） |
 | `docs/manual` | Free Art License 1.3 または CC BY-SA 4.0 |
 
-ASIO は，Steinberg Media Technologies GmbH の商標およびソフトウェアです．
-AAX は，Avid Technology, Inc. の商標です．
+ASIO は，Steinberg Media Technologies GmbH の商標およびソフトウェアです．AAX は，Avid Technology, Inc. の商標です．

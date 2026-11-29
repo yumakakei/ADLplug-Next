@@ -3,13 +3,7 @@ SPDX-FileCopyrightText: 2018-2021 Jean Pierre Cimalando
 SPDX-FileCopyrightText: 2026 Yuma Kakei <yumasansansan@gmail.com>
 SPDX-License-Identifier: BSL-1.0 AND GPL-3.0-or-later
 
-This file comes from ADLplug and was modified for ADLplug-Next. ADLplug gave
-it no notice of its own; it was under ADLplug's license, the Boost Software
-License 1.0 (LICENSES/BSL-1.0.txt). The SPDX lines name the copyright holders
-and licenses in the machine-readable form of the REUSE specification:
-ADLplug's part is under the Boost Software License 1.0, and ADLplug-Next's
-changes are under the GNU General Public License, version 3 or any later
-version (LICENSES/GPL-3.0-or-later.txt).
+This file comes from ADLplug and was modified for ADLplug-Next. ADLplug gave it no notice of its own; it was under ADLplug's license, the Boost Software License 1.0 (LICENSES/BSL-1.0.txt). The SPDX lines name the copyright holders and licenses in the machine-readable form of the REUSE specification: ADLplug's part is under the Boost Software License 1.0, and ADLplug-Next's changes are under the GNU General Public License, version 3 or any later version (LICENSES/GPL-3.0-or-later.txt).
 -->
 
 # ADLplug-Next
@@ -45,90 +39,37 @@ The choice of how a channel is taken for a new note comes from the ADLplug fork 
 
 [![CI](https://github.com/yumakakei/ADLplug-Next/actions/workflows/ci.yml/badge.svg)](https://github.com/yumakakei/ADLplug-Next/actions/workflows/ci.yml)
 
-Every push and pull request to the repository is built by GitHub Actions
-(GitHub's service that builds and tests automatically) on Windows, Linux and
-macOS, in Debug and Release. The builds for x86-64 (64-bit Intel and AMD
-CPUs) are for CPUs with AVX2, and the builds for macOS are for Apple Silicon
-(M1 and later).
+Every push and pull request to the repository is built by GitHub Actions (GitHub's service that builds and tests automatically) on Windows, Linux and macOS, in Debug and Release. The builds for x86-64 (64-bit Intel and AMD CPUs) are for CPUs with AVX2, and the builds for macOS are for Apple Silicon (M1 and later).
 
-A push to the `main` branch also packages the Release builds, makes Release
-builds for x86-64 CPUs with AVX-512 as well, and builds the rpm packages and
-the builds that leave some emulator cores (the programs that recreate the sound
-chips) out. When every job has passed, the
-[Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly)
-pre-release (the latest development version, ahead of a proper release) is
-replaced. Archives for each system are made, and packages for Ubuntu and for
-RHEL, AlmaLinux and openSUSE (see [Installing](#installing)).
+A push to the `main` branch also packages the Release builds, makes Release builds for x86-64 CPUs with AVX-512 as well, and builds the rpm packages and the builds that leave some emulator cores (the programs that recreate the sound chips) out. When every job has passed, the [Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly) pre-release (the latest development version, ahead of a proper release) is replaced. Archives for each system are made, and packages for Ubuntu and for RHEL, AlmaLinux and openSUSE (see [Installing](#installing)).
 
-The first release will be 2.2.0. Until then the versions are 2.1.N, where N
-counts the commits of the `main` branch since the last of the builds numbered
-1.99.N (1.99.99); after 255 commits they go on as 2.3.N, then 2.5.N, and so
-on. The plugins show the time of the commit, in UTC, and its hash as well:
-`2.1.N+YYYYMMDD.HHMM.git<hash>`. An odd minor number (the middle one) marks a
-development version. The first release is not 2.0.0 because LV2 hosts take a
-plugin whose minor number is 0 for an experimental one.
+The first release will be 2.2.0. Until then the versions are 2.1.N, where N counts the commits of the `main` branch since the last of the builds numbered 1.99.N (1.99.99); after 255 commits they go on as 2.3.N, then 2.5.N, and so on. The plugins show the time of the commit, in UTC, and its hash as well: `2.1.N+YYYYMMDD.HHMM.git<hash>`. An odd minor number (the middle one) marks a development version. The first release is not 2.0.0 because LV2 hosts take a plugin whose minor number is 0 for an experimental one.
 
 ## Installing
 
-Each archive of the
-[Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly)
-pre-release (zip, tar.xz) has both plugins, ADLplug-Next and OPNplug-Next.
-Every x86-64 build needs a CPU with AVX2 (x86-64-v3): Intel from Haswell (2013)
-on and AMD from Zen (2017) on, which as of 2026 is most CPUs from about the last
-ten years. The builds with `avx512`, `amd64v4` or `x86_64_v4` in their names
-need AVX-512 (x86-64-v4) as well, and use all 512 bits of its width: Intel's
-Core processors of Ice Lake, Tiger Lake and Rocket Lake (2019 to 2021) have
-it, as do most of Intel's server processors since Skylake-SP (2017) and AMD's
-from Zen 4 (2022) on, but Intel's Core processors from Alder Lake (2021) to
-Arrow Lake do not. On those, and whenever in doubt, take the builds with
-`avx2`, `amd64v3` or `x86_64_v3` in their names. On a CPU without what a build
-needs, a DAW or other host (the software that loads plugins) crashes, even
-while it scans for plugins.
+Each archive of the [Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly) pre-release (zip, tar.xz) has both plugins, ADLplug-Next and OPNplug-Next. Every x86-64 build needs a CPU with AVX2 (x86-64-v3): Intel from Haswell (2013) on and AMD from Zen (2017) on, which as of 2026 is most CPUs from about the last ten years. The builds with `avx512`, `amd64v4` or `x86_64_v4` in their names need AVX-512 (x86-64-v4) as well, and use all 512 bits of its width: Intel's Core processors of Ice Lake, Tiger Lake and Rocket Lake (2019 to 2021) have it, as do most of Intel's server processors since Skylake-SP (2017) and AMD's from Zen 4 (2022) on, but Intel's Core processors from Alder Lake (2021) to Arrow Lake do not. On those, and whenever in doubt, take the builds with `avx2`, `amd64v3` or `x86_64_v3` in their names. On a CPU without what a build needs, a DAW or other host (the software that loads plugins) crashes, even while it scans for plugins.
 
-- Windows 11 or later (x86-64): extract the zip archive. The plugins and the
-  standalone programs need the
-  [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
-  for x64. Copy each plugin, a folder whose name ends in `.vst3` or the like,
-  to:
+- Windows 11 or later (x86-64): extract the zip archive. The plugins and the standalone programs need the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) for x64. Copy each plugin, a folder whose name ends in `.vst3` or the like, to:
   - `.vst3`: `C:\Program Files\Common Files\VST3`
   - `.lv2`: `C:\Program Files\Common Files\LV2` or `%APPDATA%\LV2`
   - `.aaxplugin`: `C:\Program Files\Common Files\Avid\Audio\Plug-Ins`
-- macOS 26 or later (Apple Silicon): extract the zip archive. The files are
-  not notarized (checked for malware by Apple), so macOS may stop them from
-  loading. In Terminal, run `xattr -dr com.apple.quarantine <extracted folder>`
-  to remove the quarantine attribute that the download put on them (the mark
-  of a file from the internet). Copy the plugins to:
+- macOS 26 or later (Apple Silicon): extract the zip archive. The files are not notarized (checked for malware by Apple), so macOS may stop them from loading. In Terminal, run `xattr -dr com.apple.quarantine <extracted folder>` to remove the quarantine attribute that the download put on them (the mark of a file from the internet). Copy the plugins to:
   - `.vst3`: `~/Library/Audio/Plug-Ins/VST3`
   - `.component` (AU): `~/Library/Audio/Plug-Ins/Components`
   - `.lv2`: `~/Library/Audio/Plug-Ins/LV2`
   - `.aaxplugin`: `/Library/Application Support/Avid/Audio/Plug-Ins`
-- Ubuntu 26.04 or later: install the deb packages, for example
-  `sudo apt install ./adlplug-next_*_amd64v3.deb` (`amd64v4` for AVX-512).
-- RHEL 10 or later, AlmaLinux 10 or later, and openSUSE: install the rpm
-  packages, for example `sudo dnf install ./adlplug-next-*.x86_64_v3.rpm` or
-  `sudo zypper install ./adlplug-next-*.x86_64_v3.rpm` (`x86_64_v4` for
-  AVX-512).
-- Other Linux systems (x86-64): extract the tar.xz archive, and copy the
-  `.vst3` folders to `~/.vst3` and the `.lv2` folders to `~/.lv2`.
+- Ubuntu 26.04 or later: install the deb packages, for example `sudo apt install ./adlplug-next_*_amd64v3.deb` (`amd64v4` for AVX-512).
+- RHEL 10 or later, AlmaLinux 10 or later, and openSUSE: install the rpm packages, for example `sudo dnf install ./adlplug-next-*.x86_64_v3.rpm` or `sudo zypper install ./adlplug-next-*.x86_64_v3.rpm` (`x86_64_v4` for AVX-512).
+- Other Linux systems (x86-64): extract the tar.xz archive, and copy the `.vst3` folders to `~/.vst3` and the `.lv2` folders to `~/.lv2`.
 
-On Linux, the user interface is shown with X11 (through Xwayland in a Wayland
-session). The AAX plugins have no PACE signature, so only Pro Tools Developer
-loads them. Each archive and package has the licenses of the plugins, and
-`<plugin name>-banks.txt` (such as `ADLplug-Next-banks.txt`) with the terms of
-their instrument banks (sets of instruments).
+On Linux, the user interface is shown with X11 (through Xwayland in a Wayland session). The AAX plugins have no PACE signature, so only Pro Tools Developer loads them. Each archive and package has the licenses of the plugins, and `<plugin name>-banks.txt` (such as `ADLplug-Next-banks.txt`) with the terms of their instrument banks (sets of instruments).
 
 ## Coming from ADLplug
 
-ADLplug-Next and OPNplug-Next are plugins separate from ADLplug and OPNplug.
-They have different names, maker and identifiers, so both can be installed.
-- Their VST3 plugins stay compatible with the VST2 and VST3 plugins of ADLplug
-  and OPNplug: in a DAW or other host that supports this, a project that used
-  those opens with ADLplug-Next or OPNplug-Next as it is.
-- In AU hosts (Logic Pro and others) and LV2 hosts, they are different
-  plugins.
-- When ADLplug-Next or OPNplug-Next has no settings of its own yet, it reads
-  those of ADLplug or OPNplug (the keyboard layout and the last directory of
-  instruments), and saves to its own.
+ADLplug-Next and OPNplug-Next are plugins separate from ADLplug and OPNplug. They have different names, maker and identifiers, so both can be installed.
+- Their VST3 plugins stay compatible with the VST2 and VST3 plugins of ADLplug and OPNplug: in a DAW or other host that supports this, a project that used those opens with ADLplug-Next or OPNplug-Next as it is.
+- In AU hosts (Logic Pro and others) and LV2 hosts, they are different plugins.
+- When ADLplug-Next or OPNplug-Next has no settings of its own yet, it reads those of ADLplug or OPNplug (the keyboard layout and the last directory of instruments), and saves to its own.
 
 ## Useful links
 
@@ -141,34 +82,15 @@ They have different names, maker and identifiers, so both can be installed.
 
 ## FM core characteristics
 
-An emulator core (a core below) is a program that recreates a sound chip in
-software. For the same chip, the cores differ in how accurate they sound and
-how heavy they are to run, and the plugins switch between them in their
-emulator menu.
+An emulator core (a core below) is a program that recreates a sound chip in software. For the same chip, the cores differ in how accurate they sound and how heavy they are to run, and the plugins switch between them in their emulator menu.
 
-ADLplug-Next builds every emulator core that libADLMIDI and libOPNMIDI
-provide, and one of its own, and every core but the ones the plugins need can
-be left out with a build option (see [Build instructions](#build-instructions)).
-The names are those of the plugins' emulator menu, and the notes summarise what
-the libraries and the cores document about themselves.
+ADLplug-Next builds every emulator core that libADLMIDI and libOPNMIDI provide, and one of its own, and every core but the ones the plugins need can be left out with a build option (see [Build instructions](#build-instructions)). The names are those of the plugins' emulator menu, and the notes summarise what the libraries and the cores document about themselves.
 
-*Speed* is how many times faster than real time a core played nine notes on
-one chip at 44.1 kHz, built with `-O3`, on an Intel Core i7-1360P: at 100×,
-one second of sound takes 0.01 seconds to make. An instance (one plugin loaded
-in a DAW) runs two chips by default. With *full panning*, a sound can sit
-anywhere between left and right; without it, only on the left, in the centre
-or on the right. The OPL2 is mono, with no left or right at all.
+*Speed* is how many times faster than real time a core played nine notes on one chip at 44.1 kHz, built with `-O3`, on an Intel Core i7-1360P: at 100×, one second of sound takes 0.01 seconds to make. An instance (one plugin loaded in a DAW) runs two chips by default. With *full panning*, a sound can sit anywhere between left and right; without it, only on the left, in the centre or on the right. The OPL2 is mono, with no left or right at all.
 
-In the builds for x86-64, ADLplug-Next OPL3 does most of its work in a version
-written in assembly (directly in the CPU's instructions): the one for AVX-512
-on a CPU that has it, in the AVX2 builds too, and the one for AVX2 on the
-others, which is the speed given here. The builds for Apple Silicon do that
-work as written in C++, which, built for the i7-1360P, made 107×.
+In the builds for x86-64, ADLplug-Next OPL3 does most of its work in a version written in assembly (directly in the CPU's instructions): the one for AVX-512 on a CPU that has it, in the AVX2 builds too, and the one for AVX2 on the others, which is the speed given here. The builds for Apple Silicon do that work as written in C++, which, built for the i7-1360P, made 107×.
 
-The low-level (LLE) cores recreate a chip's circuits as read from photos of
-its inside (die shots). They are the most faithful, and so heavy that most
-computers cannot play them in real time: use them when you render (write the
-sound to a file) in a DAW.
+The low-level (LLE) cores recreate a chip's circuits as read from photos of its inside (die shots). They are the most faithful, and so heavy that most computers cannot play them in real time: use them when you render (write the sound to a file) in a DAW.
 
 **ADLplug-Next**
 
@@ -209,64 +131,28 @@ sound to a file) in a DAW.
 
 ### The chip's rate and the host's
 
-A sound chip runs at a rate of its own: 49716 samples a second for the OPL3,
-53267 for the OPN2, 55466 for the OPNA. A host asks for its own rate, usually
-44100 or 48000, so something has to convert between the two.
+A sound chip runs at a rate of its own: 49716 samples a second for the OPL3, 53267 for the OPN2, 55466 for the OPNA. A host asks for its own rate, usually 44100 or 48000, so something has to convert between the two.
 
-Where the two rates share a factor, ADLplug-Next takes the chip's own samples
-and converts them with a filter made for that pair of rates. Nothing of the top
-octave is lost and nothing folds back into what you hear. That is the case for
-the OPL3 at the rates hosts ask for.
+Where the two rates share a factor, ADLplug-Next takes the chip's own samples and converts them with a filter made for that pair of rates. Nothing of the top octave is lost and nothing folds back into what you hear. That is the case for the OPL3 at the rates hosts ask for.
 
-Where they share none, that kind of filter would need millions of numbers to
-hold it -- 53267 is a prime number, so no host rate shares a factor with it --
-and the conversion is left to the straight-line interpolation inside libADLMIDI
-and libOPNMIDI, as it was before. That is the case for the OPN2 and the OPNA
-today.
+Where they share none, that kind of filter would need millions of numbers to hold it -- 53267 is a prime number, so no host rate shares a factor with it -- and the conversion is left to the straight-line interpolation inside libADLMIDI and libOPNMIDI, as it was before. That is the case for the OPN2 and the OPNA today.
 
-The conversion is set in the emulator menu, under *Resampling...*: where it is
-done (the plugin's own filter, or the libraries' straight line as before), and
-how the filter is made. The named settings -- *fast*, *good* (the default),
-*best* and *extreme* -- are places to start from, and every figure behind them
-can be changed by hand, from how far down the stopband has to be to how many
-coefficients a filter may have. The plugin caps none of them: a filter that
-cannot be made says why, and the libraries' interpolation plays in its place.
-Raising *Max taps* lets the OPN2 and the OPNA have a filter too, at the cost of
-memory -- tens of megabytes -- which the window shows once it is applied.
+The conversion is set in the emulator menu, under *Resampling...*: where it is done (the plugin's own filter, or the libraries' straight line as before), and how the filter is made. The named settings -- *fast*, *good* (the default), *best* and *extreme* -- are places to start from, and every figure behind them can be changed by hand, from how far down the stopband has to be to how many coefficients a filter may have. The plugin caps none of them: a filter that cannot be made says why, and the libraries' interpolation plays in its place. Raising *Max taps* lets the OPN2 and the OPNA have a filter too, at the cost of memory -- tens of megabytes -- which the window shows once it is applied.
 
-The settings are saved with the project. They are not automatable parameters:
-every change makes a new filter, which takes a moment.
+The settings are saved with the project. They are not automatable parameters: every change makes a new filter, which takes a moment.
 
 ## Build instructions
 
-This section is about building the plugins from their source code. To use the
-plugins that are distributed, see [Installing](#installing).
+This section is about building the plugins from their source code. To use the plugins that are distributed, see [Installing](#installing).
 
-ADLplug-Next supports Windows 11 or later (x86-64 with AVX2), Ubuntu 26.04 or
-later (x86-64 with AVX2) and macOS 26 or later (Apple Silicon, M1 and later).
-On Linux the user interface
-runs on X11, which means XWayland in a Wayland session: JUCE (the framework
-the plugins are made with) has no Wayland backend.
+ADLplug-Next supports Windows 11 or later (x86-64 with AVX2), Ubuntu 26.04 or later (x86-64 with AVX2) and macOS 26 or later (Apple Silicon, M1 and later). On Linux the user interface runs on X11, which means XWayland in a Wayland session: JUCE (the framework the plugins are made with) has no Wayland backend.
 
 Install the required dependencies (the software the build needs):
 - CMake 3.29 or newer, and Ninja
-- LLVM 19 or newer, for C23 / C++23: Clang, LLD, `llvm-ar`, `llvm-ranlib`,
-  on Windows `llvm-rc`, and for profile-guided optimisation `llvm-profdata`
-  and the profile runtime of compiler-rt (`libclang-rt-<version>-dev`), all
-  of one version. The configuration checks this before anything is built.
-  GCC, GNU binutils and MSVC's `cl.exe` and `link.exe` are not supported. The
-  CI (the automated builds on GitHub Actions) builds with LLVM 23, which is
-  recommended.
-- Windows: the MSVC libraries and the Windows SDK, which come with Visual
-  Studio (Desktop development with C++); Visual Studio 2026 is recommended
-- Linux: development packages for ALSA, FreeType, Fontconfig and X11; on
-  Ubuntu, `libasound2-dev libfontconfig1-dev libfreetype-dev libx11-dev
-  libxcomposite-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev
-  libxrandr-dev libxrender-dev`
-- macOS: Xcode, for the SDK, and LLVM's Clang and LLD, not Apple's that come
-  with Xcode. The plugins use the libc++ of macOS, so compile with the SDK's
-  libc++ headers, not the ones that come with LLVM (`ci/setup.sh` shows how
-  the CI sets this up)
+- LLVM 19 or newer, for C23 / C++23: Clang, LLD, `llvm-ar`, `llvm-ranlib`, on Windows `llvm-rc`, and for profile-guided optimisation `llvm-profdata` and the profile runtime of compiler-rt (`libclang-rt-<version>-dev`), all of one version. The configuration checks this before anything is built. GCC, GNU binutils and MSVC's `cl.exe` and `link.exe` are not supported. The CI (the automated builds on GitHub Actions) builds with LLVM 23, which is recommended.
+- Windows: the MSVC libraries and the Windows SDK, which come with Visual Studio (Desktop development with C++); Visual Studio 2026 is recommended
+- Linux: development packages for ALSA, FreeType, Fontconfig and X11; on Ubuntu, `libasound2-dev libfontconfig1-dev libfreetype-dev libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxrender-dev`
+- macOS: Xcode, for the SDK, and LLVM's Clang and LLD, not Apple's that come with Xcode. The plugins use the libc++ of macOS, so compile with the SDK's libc++ headers, not the ones that come with LLVM (`ci/setup.sh` shows how the CI sets this up)
 
 ### Compiling
 
@@ -279,30 +165,15 @@ cmake --preset adl-release     # opn-release to build OPNplug-Next; *-relwithdeb
 cmake --build --preset adl-release     # likewise
 ```
 
-The presets in `CMakePresets.json` (ready-made build settings) work on
-Windows, Linux and macOS alike. They select the LLVM toolchain, such as Clang
-and LLD (`CMAKE_LINKER_TYPE=LLD`), and Ninja. Their versions are not fixed,
-but LLVM 23 is recommended. Pass the options below to `cmake` to customise
-the build, on the same command line: `cmake --preset adl-release
--DADLplug_GREYZONE_BANKS=ON`.
+The presets in `CMakePresets.json` (ready-made build settings) work on Windows, Linux and macOS alike. They select the LLVM toolchain, such as Clang and LLD (`CMAKE_LINKER_TYPE=LLD`), and Ninja. Their versions are not fixed, but LLVM 23 is recommended. Pass the options below to `cmake` to customise the build, on the same command line: `cmake --preset adl-release -DADLplug_GREYZONE_BANKS=ON`.
 
-Configuring without a preset stops with an error. The presets carry the
-compilers, the linker, the generator and the settings that ADLplug-Next is
-built and tested with, and a configuration put together by hand differs from
-them without saying so. `cmake --list-presets` names them all, and a build that
-has to differ can inherit one in a `CMakeUserPresets.json` of its own.
+Configuring without a preset stops with an error. The presets carry the compilers, the linker, the generator and the settings that ADLplug-Next is built and tested with, and a configuration put together by hand differs from them without saying so. `cmake --list-presets` names them all, and a build that has to differ can inherit one in a `CMakeUserPresets.json` of its own.
 
-Configuring also applies the patches of `patches/` to the submodules, so that
-every build has them. They are ADLplug-Next's fixes for faults it has found in
-the libraries and in JUCE, which it ships; each fault is reported to the
-project it came from, and its patch goes away once the project has fixed it.
-The submodules are changed by this, as `git status` shows.
+Configuring also applies the patches of `patches/` to the submodules, so that every build has them. They are ADLplug-Next's fixes for faults it has found in the libraries and in JUCE, which it ships; each fault is reported to the project it came from, and its patch goes away once the project has fixed it. The submodules are changed by this, as `git status` shows.
 
 An option chooses whether ADLplug-Next or OPNplug-Next is built:
-- to build the OPL3 variant (ADLplug-Next), set the option `ADLplug_CHIP` to
-  `OPL3`;
-- to build the OPN2 variant (OPNplug-Next), set the option `ADLplug_CHIP` to
-  `OPN2`.
+- to build the OPL3 variant (ADLplug-Next), set the option `ADLplug_CHIP` to `OPL3`;
+- to build the OPN2 variant (OPNplug-Next), set the option `ADLplug_CHIP` to `OPN2`.
 
 | Build option                    | Default                                | Description                                                                                   |
 | ------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -328,123 +199,35 @@ An option chooses whether ADLplug-Next or OPNplug-Next is built:
 | -DADLplug_INSTALL_VST3DIR=<dir> | lib/vst3                               | Install directory of the VST3 plugin (Linux)                                                  |
 | -DADLplug_INSTALL_LV2DIR=<dir>  | lib/lv2                                | Install directory of the LV2 plugin (Linux)                                                   |
 
-With `ADLplug_PGO`, a Release build trains (collects a profile) before it
-compiles. In `pgo/instrumented` under the build directory, it builds the
-offline renderer and a VST3 plugin with code that collects the profile (data
-on which code runs most), renders with every emulator core of the build, and
-compiles the plugins with that profile; the profile is made again only when
-the plugin changes. It needs `llvm-profdata` and the profile runtime of LLVM's
-compiler-rt (in the `libclang-rt-<version>-dev` package of apt.llvm.org), and
-a machine that can run the plugin it builds: to build the AVX2 or AVX-512
-variant on a CPU without that, or to build faster, turn it off.
+With `ADLplug_PGO`, a Release build trains (collects a profile) before it compiles. In `pgo/instrumented` under the build directory, it builds the offline renderer and a VST3 plugin with code that collects the profile (data on which code runs most), renders with every emulator core of the build, and compiles the plugins with that profile; the profile is made again only when the plugin changes. It needs `llvm-profdata` and the profile runtime of LLVM's compiler-rt (in the `libclang-rt-<version>-dev` package of apt.llvm.org), and a machine that can run the plugin it builds: to build the AVX2 or AVX-512 variant on a CPU without that, or to build faster, turn it off.
 
-`ADLplug_SANITIZERS` builds every target, ADLplug-Next's own code and JUCE and
-the libraries alike, with the sanitizers it names, and stops at the first
-undefined operation. The `adl-sanitize` and `opn-sanitize` presets name the
-address, undefined and vptr sanitizers, with a RelWithDebInfo build:
-`cmake --preset adl-sanitize`. vptr checks that an object really is of the
-class that the code takes it to be, which undefined does not check; Clang does
-not have it on Windows, so a Windows build leaves it out. Such a build is for
-finding mistakes, not for playing: it runs several times slower.
+`ADLplug_SANITIZERS` builds every target, ADLplug-Next's own code and JUCE and the libraries alike, with the sanitizers it names, and stops at the first undefined operation. The `adl-sanitize` and `opn-sanitize` presets name the address, undefined and vptr sanitizers, with a RelWithDebInfo build: `cmake --preset adl-sanitize`. vptr checks that an object really is of the class that the code takes it to be, which undefined does not check; Clang does not have it on Windows, so a Windows build leaves it out. Such a build is for finding mistakes, not for playing: it runs several times slower.
 
-The `adl-tsan` and `opn-tsan` presets name the thread and undefined sanitizers
-instead. thread watches the threads a host runs a plugin on — the one it asks
-for audio on, the one the editor lives on, and the plugin's own worker — for two
-of them reaching the same memory with nothing to order the one against the
-other, for locks taken in an order that could leave two threads each waiting for
-the other, and for a thread still running when the program ends. It cannot be
-built together with address, since each of the two keeps a shadow of all of
-memory in its own way, which is why it has presets of its own; CI builds both
-plugins both ways. It goes without vptr, whose check and the thread sanitizer's
-runtime race with one another inside LLVM itself — known upstream since 2019, as
-google/sanitizers issue 1106 — so a build with both reports LLVM's race and not
-the plugin's: such a build leaves vptr out and says so, and the address build is
-where that check belongs. Clang has no thread sanitizer for Windows, so a thread
-build is for Linux and macOS, and configuring one on Windows stops with a
-message that says as much.
+The `adl-tsan` and `opn-tsan` presets name the thread and undefined sanitizers instead. thread watches the threads a host runs a plugin on — the one it asks for audio on, the one the editor lives on, and the plugin's own worker — for two of them reaching the same memory with nothing to order the one against the other, for locks taken in an order that could leave two threads each waiting for the other, and for a thread still running when the program ends. It cannot be built together with address, since each of the two keeps a shadow of all of memory in its own way, which is why it has presets of its own; CI builds both plugins both ways. It goes without vptr, whose check and the thread sanitizer's runtime race with one another inside LLVM itself — known upstream since 2019, as google/sanitizers issue 1106 — so a build with both reports LLVM's race and not the plugin's: such a build leaves vptr out and says so, and the address build is where that check belongs. Clang has no thread sanitizer for Windows, so a thread build is for Linux and macOS, and configuring one on Windows stops with a message that says as much.
 
-The `adl-msan` and `opn-msan` presets name the memory and undefined sanitizers.
-memory finds what none of the others look for: a value that was never written.
-It sees only the code it has instrumented, and memory written by a library it has
-not seen is memory it believes was never written, so the C++ standard library has
-to be one built with it -- and no system ships such a library. `ci/msan-libraries.sh`
-builds libc++, libc++abi and a libFuzzer against them from the sources of the very
-compiler in use, and `ADLplug_MSAN_LIBRARIES` names the prefix it wrote them in;
-`ci/build.sh` calls it for a preset whose name ends in `-msan`, so a build of one
-needs nothing beforehand. Clang has a memory sanitizer for Linux alone, and it
-cannot be built together with address or thread. What runs under it is the fuzz
-targets rather than the plugins: a plugin is loaded by a host, and a host the
-sanitizer knows nothing about would have every value it hands over reported.
+The `adl-msan` and `opn-msan` presets name the memory and undefined sanitizers. memory finds what none of the others look for: a value that was never written. It sees only the code it has instrumented, and memory written by a library it has not seen is memory it believes was never written, so the C++ standard library has to be one built with it -- and no system ships such a library. `ci/msan-libraries.sh` builds libc++, libc++abi and a libFuzzer against them from the sources of the very compiler in use, and `ADLplug_MSAN_LIBRARIES` names the prefix it wrote them in; `ci/build.sh` calls it for a preset whose name ends in `-msan`, so a build of one needs nothing beforehand. Clang has a memory sanitizer for Linux alone, and it cannot be built together with address or thread. What runs under it is the fuzz targets rather than the plugins: a plugin is loaded by a host, and a host the sanitizer knows nothing about would have every value it hands over reported.
 
-The `adl-rtsan` and `opn-rtsan` presets name the realtime sanitizer, which asks a
-different question from all of the others: not whether the code is wrong, but
-whether it may be run where a moment's wait is a gap in the sound. `processBlock`
-and what it calls are marked `[[clang::nonblocking]]`, and nothing under them may
-take a lock, allocate, free, read a file or throw; the sanitizer reports the first
-such call it intercepts. Clang refuses it together with every other sanitizer,
-undefined included, so it has presets of its own, and it has no fuzz targets: Clang
-will not link libFuzzer with it either. What it watches is reached by the tests
-instead. The attribute costs nothing in a build without the sanitizer, so the code
-carries it always -- it says what the contract is whether or not anything is
-checking. Clang has no realtime sanitizer for Windows.
+The `adl-rtsan` and `opn-rtsan` presets name the realtime sanitizer, which asks a different question from all of the others: not whether the code is wrong, but whether it may be run where a moment's wait is a gap in the sound. `processBlock` and what it calls are marked `[[clang::nonblocking]]`, and nothing under them may take a lock, allocate, free, read a file or throw; the sanitizer reports the first such call it intercepts. Clang refuses it together with every other sanitizer, undefined included, so it has presets of its own, and it has no fuzz targets: Clang will not link libFuzzer with it either. What it watches is reached by the tests instead. The attribute costs nothing in a build without the sanitizer, so the code carries it always -- it says what the contract is whether or not anything is checking. Clang has no realtime sanitizer for Windows.
 
-`ADLplug_COVERAGE` counts which of ADLplug-Next's own code a run reaches. Every
-source of this project is compiled to count what runs, nothing of JUCE or of the
-libraries is, and `ci/coverage.sh` runs the tests -- the unit tests, the renders
-through the plugin, and the replay of every seed and regression input through each
-fuzz target -- merges what they counted and reports it. The `adl-coverage` and
-`opn-coverage` presets configure it, with a Debug build, since a line an optimiser
-has folded into another answers nothing about which line ran. It is not a gate:
-nothing fails for a figure being low. What it is for is the end of the report,
-which names every file no test and no input reaches at all, so that the next test
-or fuzz target has somewhere to aim; the page it leaves says it line by line.
+`ADLplug_COVERAGE` counts which of ADLplug-Next's own code a run reaches. Every source of this project is compiled to count what runs, nothing of JUCE or of the libraries is, and `ci/coverage.sh` runs the tests -- the unit tests, the renders through the plugin, and the replay of every seed and regression input through each fuzz target -- merges what they counted and reports it. The `adl-coverage` and `opn-coverage` presets configure it, with a Debug build, since a line an optimiser has folded into another answers nothing about which line ran. It is not a gate: nothing fails for a figure being low. What it is for is the end of the report, which names every file no test and no input reaches at all, so that the next test or fuzz target has somewhere to aim; the page it leaves says it line by line.
 
-Every emulator core is built by default. To leave cores out, turn off options
-in the Build option column of the tables under
-[FM core characteristics](#fm-core-characteristics), for example
-`-DUSE_OPAL_EMULATOR=OFF`. Some options, such as `USE_NUKED_EMULATOR`, leave
-several cores out at once, and some names exist in both libADLMIDI and
-libOPNMIDI; such a name affects only the plugin being built (libADLMIDI for
-ADLplug-Next). `USE_DOSBOX_EMULATOR` (ADLplug-Next) and `USE_MAME_EMULATOR`
-(OPNplug-Next) cannot be turned off (the configuration stops with an error):
-the plugins play on those cores by default and measure their instruments on
-them.
+Every emulator core is built by default. To leave cores out, turn off options in the Build option column of the tables under [FM core characteristics](#fm-core-characteristics), for example `-DUSE_OPAL_EMULATOR=OFF`. Some options, such as `USE_NUKED_EMULATOR`, leave several cores out at once, and some names exist in both libADLMIDI and libOPNMIDI; such a name affects only the plugin being built (libADLMIDI for ADLplug-Next). `USE_DOSBOX_EMULATOR` (ADLplug-Next) and `USE_MAME_EMULATOR` (OPNplug-Next) cannot be turned off (the configuration stops with an error): the plugins play on those cores by default and measure their instruments on them.
 
-A project saved with a core that a build leaves out plays on that build's
-default core for the same chip. The choice of the core stays saved, so a
-build with the core plays it again.
+A project saved with a core that a build leaves out plays on that build's default core for the same chip. The choice of the core stays saved, so a build with the core plays it again.
 
 ### Instrument banks
 
-The instrument banks in the plugins (sets of instruments) are made when the
-plugins are built, by `tools/bankgen`, from the files of the submodules (the
-outside repositories that the project includes) in `thirdparty/`:
-- ADLplug-Next: the banks of libADLMIDI, from their WOPLX files (libADLMIDI's
-  bank format), as libADLMIDI's `banks-no-grey.ini` lists them, with each
-  file once.
-- OPNplug-Next: the banks that `resources/opn2/banks.ini` lists, which are the
-  WOPN banks of libOPNMIDI and the GYB and GEMS banks among the examples of
-  OPN2 Bank Editor. The GYB and GEMS banks are converted as OPN2 Bank Editor
-  reads them.
+The instrument banks in the plugins (sets of instruments) are made when the plugins are built, by `tools/bankgen`, from the files of the submodules (the outside repositories that the project includes) in `thirdparty/`:
+- ADLplug-Next: the banks of libADLMIDI, from their WOPLX files (libADLMIDI's bank format), as libADLMIDI's `banks-no-grey.ini` lists them, with each file once.
+- OPNplug-Next: the banks that `resources/opn2/banks.ini` lists, which are the WOPN banks of libOPNMIDI and the GYB and GEMS banks among the examples of OPN2 Bank Editor. The GYB and GEMS banks are converted as OPN2 Bank Editor reads them.
 
-libADLMIDI has a grey zone of banks that were made without an explicit
-permission of their authors, whose legal status is unclear, and has
-substitutes for them. Unless `-DADLplug_GREYZONE_BANKS=ON` is given, the
-plugins are built without the grey zone. With it, ADLplug-Next takes
-libADLMIDI's `banks.ini` instead, and OPNplug-Next also the banks that its
-list (`resources/opn2/banks.ini`) marks as grey zone, whose instruments were
-taken from games and other software on terms that are not known. The binaries
-on Releases are built without the grey zone.
+libADLMIDI has a grey zone of banks that were made without an explicit permission of their authors, whose legal status is unclear, and has substitutes for them. Unless `-DADLplug_GREYZONE_BANKS=ON` is given, the plugins are built without the grey zone. With it, ADLplug-Next takes libADLMIDI's `banks.ini` instead, and OPNplug-Next also the banks that its list (`resources/opn2/banks.ini`) marks as grey zone, whose instruments were taken from games and other software on terms that are not known. The binaries on Releases are built without the grey zone.
 
-Each bank includes what its sources say of it, such as its authors and its
-terms of use. The plugins show it under "Bank information..." in the menu that
-loads banks, and a build writes it for all the banks to
-`banks/<plugin name>-banks.txt` in the build directory.
+Each bank includes what its sources say of it, such as its authors and its terms of use. The plugins show it under "Bank information..." in the menu that loads banks, and a build writes it for all the banks to `banks/<plugin name>-banks.txt` in the build directory.
 
 ### Testing
 
-To run the tests, configure (set up the build with CMake) with the tests and
-the developer tools, build, and run CTest:
+To run the tests, configure (set up the build with CMake) with the tests and the developer tools, build, and run CTest:
 
 ```
 cmake --preset adl-debug -DADLplug_BUILD_TESTS=ON -DADLplug_BUILD_TOOLS=ON
@@ -452,69 +235,25 @@ cmake --build --preset adl-debug
 ctest --preset adl-debug
 ```
 
-- The unit tests (`tests/unit`) check ADLplug-Next's own shared code and the
-  banks in the plugins. Among them, `unit.output_path_accuracy` follows the
-  sound from the chip's samples to what the host receives, and holds each
-  sample to the exact result, worked out at twice the precision: it has to be
-  within the error that double-precision arithmetic (64-bit floating point)
-  allows, in whatever order the compiler did the arithmetic.
-  `bankgen.greyzone` generates the banks with the grey zone as well, which
-  checks what only those banks use, such as the conversion of GYB and GEMS
-  banks.
-- The render tests load the VST3 plugin into `tools/render` and have it play
-  a fixed MIDI sequence, which has to sound. They also check that:
+- The unit tests (`tests/unit`) check ADLplug-Next's own shared code and the banks in the plugins. Among them, `unit.output_path_accuracy` follows the sound from the chip's samples to what the host receives, and holds each sample to the exact result, worked out at twice the precision: it has to be within the error that double-precision arithmetic (64-bit floating point) allows, in whatever order the compiler did the arithmetic. `bankgen.greyzone` generates the banks with the grey zone as well, which checks what only those banks use, such as the conversion of GYB and GEMS banks.
+- The render tests load the VST3 plugin into `tools/render` and have it play a fixed MIDI sequence, which has to sound. They also check that:
   - opening the editor or restoring the saved state does not change the output
   - the plugin keeps its parameters and state when it is prepared again
   - the VST3 plugin keeps the parameter IDs of upstream ADLplug
   - in Release builds, every emulator core plays
-  - in a build that leaves cores out, asking for one of them plays another
-    core in its place
-- The fuzz tests (`fuzz/`) give the code that takes input from outside the
-  plugin the inputs that once made it fail, and more of its own:
-  - bank and instrument files, among them the banks and instruments that come
-    with libADLMIDI, libOPNMIDI and OPN2 Bank Editor; a file loaded and saved
-    again loads back the same;
-  - the MIDI that a host sends, with the chip settings a project can hold: a
-    note plays on every emulator core, and every sample that comes out is a
-    finite number;
-  - the state that a host kept in a project: whatever the state held, what the
-    plugin writes afterwards is a state of its own, and opening and saving
-    that leaves it as it was;
-  - what a host does while the plugin is loaded — the MIDI it puts in a buffer,
-    the automation it writes to the parameters, and the blocks of audio it asks
-    for: every sample that comes out is a finite number, and the plugin's count
-    of the notes sounding on a channel is the number of notes it holds to be
-    sounding;
-  - the instruments whose length the plugin measures, which is how a host is
-    told when a note has finished: a measurement gives back numbers that are
-    finite, and claims no more time than it played and listened for;
-  - the messages the editor sends about the banks — load an instrument, make
-    one, delete one, delete the bank, rename either, select a program: a slot
-    that holds programs is a bank the plugin can show, no two slots are the same
-    bank, a program counts as used exactly when the instrument in it is not
-    blank, what the plugin tells the editor is what the plugin holds, and
-    preparing the plugin again leaves the state it would save unchanged;
-  - the small readers: the pack of banks the plugin carries, the fields that
-    hold the names out of a bank file, and the configuration file. A bank the
-    pack says it has is one that can be read and found again by name; a name
-    stored in a field and read back stores again unchanged; and the values of a
-    configuration file survive being saved and loaded.
-- Every fuzz target is also given an input far larger than a fuzzer would make:
-  sixty-four mebibytes of zeros, of `0xff`, and of bytes from a generator. The
-  size of what comes from outside is not the plugin's to choose — a bank file is
-  as large as it is, and a host hands over the state of a project whole — so the
-  programs make such an input up (`--made`), and nothing of that size is kept in
-  the repository.
-- When [pluginval](https://github.com/Tracktion/pluginval) or
-  [lv2lint](https://git.open-music-kontrollers.ch/~hp/lv2lint) (plugin
-  validators) is on the `PATH` at configure time, it validates the VST3 or
-  LV2 plugin as well.
+  - in a build that leaves cores out, asking for one of them plays another core in its place
+- The fuzz tests (`fuzz/`) give the code that takes input from outside the plugin the inputs that once made it fail, and more of its own:
+  - bank and instrument files, among them the banks and instruments that come with libADLMIDI, libOPNMIDI and OPN2 Bank Editor; a file loaded and saved again loads back the same;
+  - the MIDI that a host sends, with the chip settings a project can hold: a note plays on every emulator core, and every sample that comes out is a finite number;
+  - the state that a host kept in a project: whatever the state held, what the plugin writes afterwards is a state of its own, and opening and saving that leaves it as it was;
+  - what a host does while the plugin is loaded — the MIDI it puts in a buffer, the automation it writes to the parameters, and the blocks of audio it asks for: every sample that comes out is a finite number, and the plugin's count of the notes sounding on a channel is the number of notes it holds to be sounding;
+  - the instruments whose length the plugin measures, which is how a host is told when a note has finished: a measurement gives back numbers that are finite, and claims no more time than it played and listened for;
+  - the messages the editor sends about the banks — load an instrument, make one, delete one, delete the bank, rename either, select a program: a slot that holds programs is a bank the plugin can show, no two slots are the same bank, a program counts as used exactly when the instrument in it is not blank, what the plugin tells the editor is what the plugin holds, and preparing the plugin again leaves the state it would save unchanged;
+  - the small readers: the pack of banks the plugin carries, the fields that hold the names out of a bank file, and the configuration file. A bank the pack says it has is one that can be read and found again by name; a name stored in a field and read back stores again unchanged; and the values of a configuration file survive being saved and loaded.
+- Every fuzz target is also given an input far larger than a fuzzer would make: sixty-four mebibytes of zeros, of `0xff`, and of bytes from a generator. The size of what comes from outside is not the plugin's to choose — a bank file is as large as it is, and a host hands over the state of a project whole — so the programs make such an input up (`--made`), and nothing of that size is kept in the repository.
+- When [pluginval](https://github.com/Tracktion/pluginval) or [lv2lint](https://git.open-music-kontrollers.ch/~hp/lv2lint) (plugin validators) is on the `PATH` at configure time, it validates the VST3 or LV2 plugin as well.
 
-The same fuzz targets can be built with
-[libFuzzer](https://llvm.org/docs/LibFuzzer.html), which makes up inputs of its
-own and keeps those that reach code that no input has reached before. It works
-on Linux, with the sanitizers; LLVM's libFuzzer for Windows cannot be linked
-with the plugins. For ADLplug-Next, for example:
+The same fuzz targets can be built with [libFuzzer](https://llvm.org/docs/LibFuzzer.html), which makes up inputs of its own and keeps those that reach code that no input has reached before. It works on Linux, with the sanitizers; LLVM's libFuzzer for Windows cannot be linked with the plugins. For ADLplug-Next, for example:
 
 ```
 cmake --preset adl-sanitize -DADLplug_BUILD_FUZZERS=ON
@@ -523,28 +262,11 @@ mkdir -p corpus
 build/adl-sanitize/fuzz/ADLplug_fuzz_bank_file -dict=fuzz/dict/wopl.dict corpus thirdparty/libADLMIDI/fm_banks/wopl_files
 ```
 
-A run that goes on for long is worth `-DADLplug_FUZZ_FULL_COVERAGE=ON` as well,
-which gives the libraries every coverage feature libFuzzer steers by. Build the
-fuzz targets alone then: one of those features wants a symbol that only a fuzz
-target has, so the plugin of such a build cannot be loaded. That is how the
-daily fuzzing of this project builds (`ci/build.sh --fuzz-only`).
+A run that goes on for long is worth `-DADLplug_FUZZ_FULL_COVERAGE=ON` as well, which gives the libraries every coverage feature libFuzzer steers by. Build the fuzz targets alone then: one of those features wants a symbol that only a fuzz target has, so the plugin of such a build cannot be loaded. That is how the daily fuzzing of this project builds (`ci/build.sh --fuzz-only`).
 
-It runs until it finds an input that fails, or until it is stopped
-(`-max_total_time=<seconds>` sets a limit), and writes a failing input to a
-file named `crash-<hash>`. Such an input goes in
-`fuzz/regressions/opl3/<target>` (`opn2` for OPNplug-Next) together with the
-fix, so that the tests replay it from then on.
+It runs until it finds an input that fails, or until it is stopped (`-max_total_time=<seconds>` sets a limit), and writes a failing input to a file named `crash-<hash>`. Such an input goes in `fuzz/regressions/opl3/<target>` (`opn2` for OPNplug-Next) together with the fix, so that the tests replay it from then on.
 
-The other targets are `ADLplug_fuzz_midi_synth`, which plays MIDI,
-`ADLplug_fuzz_state`, which reads the state that a host kept in a project,
-`ADLplug_fuzz_host`, which plays the plugin the way a host does,
-`ADLplug_fuzz_bank_manager`, which sends the messages the editor sends about the
-banks, `ADLplug_fuzz_measurement`, which measures how long an instrument sounds,
-and `ADLplug_fuzz_parsers`, which reads the pack of banks, the fields a name sits
-in and the configuration file. CMake writes the seed inputs of all but the
-measurement — for the MIDI target, one for each emulator core the build has, and
-for the readers the pack the build just made — so those come from the build
-directory, while the seed of the measurement is in `fuzz/seeds/`:
+The other targets are `ADLplug_fuzz_midi_synth`, which plays MIDI, `ADLplug_fuzz_state`, which reads the state that a host kept in a project, `ADLplug_fuzz_host`, which plays the plugin the way a host does, `ADLplug_fuzz_bank_manager`, which sends the messages the editor sends about the banks, `ADLplug_fuzz_measurement`, which measures how long an instrument sounds, and `ADLplug_fuzz_parsers`, which reads the pack of banks, the fields a name sits in and the configuration file. CMake writes the seed inputs of all but the measurement — for the MIDI target, one for each emulator core the build has, and for the readers the pack the build just made — so those come from the build directory, while the seed of the measurement is in `fuzz/seeds/`:
 
 ```
 cmake --build --preset adl-sanitize --target ADLplug_fuzz_midi_synth
@@ -561,32 +283,19 @@ cmake --build --preset adl-sanitize --target ADLplug_fuzz_parsers
 build/adl-sanitize/fuzz/ADLplug_fuzz_parsers -dict=fuzz/dict/parsers.dict corpus build/adl-sanitize/fuzz/seeds/parsers
 ```
 
-Measuring one instrument plays a hundred seconds of audio, so that target is
-left out of the minute of fuzzing that every push gets, and runs in the daily
-fuzzing instead; the tests replay its inputs everywhere, as they do for the
-others.
+Measuring one instrument plays a hundred seconds of audio, so that target is left out of the minute of fuzzing that every push gets, and runs in the daily fuzzing instead; the tests replay its inputs everywhere, as they do for the others.
 
-The editor tests open windows, so on Linux they need an X11 display with a
-window manager (the software that manages windows); a desktop session runs
-them on Xwayland. Without a window manager, lv2lint stops at an X error from
-the editor.
+The editor tests open windows, so on Linux they need an X11 display with a window manager (the software that manages windows); a desktop session runs them on Xwayland. Without a window manager, lv2lint stops at an X error from the editor.
 
 ### Installing a build
 
-On Linux, `cmake --install` installs what a build made, under the directory
-that `--prefix` gives:
+On Linux, `cmake --install` installs what a build made, under the directory that `--prefix` gives:
 
 ```
 sudo cmake --install build/adl-release --prefix /usr/local
 ```
 
-The plugins go into `lib/vst3` and `lib/lv2` under that directory
-(`/usr/local/lib/vst3` and `/usr/local/lib/lv2` above). On systems that keep
-their libraries in `lib64`, such as RHEL and openSUSE, the LV2 hosts look in
-`lib64/lv2`: configure with `-DADLplug_INSTALL_LV2DIR=lib64/lv2` there. On
-Windows and macOS, copy the plugins that the build made in
-`build/<preset>/ADLplug_artefacts/Release` as [Installing](#installing)
-describes.
+The plugins go into `lib/vst3` and `lib/lv2` under that directory (`/usr/local/lib/vst3` and `/usr/local/lib/lv2` above). On systems that keep their libraries in `lib64`, such as RHEL and openSUSE, the LV2 hosts look in `lib64/lv2`: configure with `-DADLplug_INSTALL_LV2DIR=lib64/lv2` there. On Windows and macOS, copy the plugins that the build made in `build/<preset>/ADLplug_artefacts/Release` as [Installing](#installing) describes.
 
 ### Change Log
 
@@ -688,39 +397,19 @@ describes.
 
 ## License
 
-ADLplug-Next as a whole is distributed under the **GNU General Public License v3**
-(GPLv3; see `LICENSE`). It combines code under several different free
-software licenses, and the strongest of those governs the whole.
+ADLplug-Next as a whole is distributed under the **GNU General Public License v3** (GPLv3; see `LICENSE`). It combines code under several different free software licenses, and the strongest of those governs the whole.
 
-Code written for ADLplug-Next — new files, and the changes made to files that
-came from ADLplug — is licensed under **GPLv3-or-later** (GPLv3 or any later
-version). Its copyright holder is Yuma Kakei, yumakakei on GitHub.
+Code written for ADLplug-Next — new files, and the changes made to files that came from ADLplug — is licensed under **GPLv3-or-later** (GPLv3 or any later version). Its copyright holder is Yuma Kakei, yumakakei on GitHub.
 
-The parts developed for the original ADLplug remain available from their
-authors under the **Boost Software License 1.0** (see `LICENSES/BSL-1.0.txt`),
-which is what the Boost notices in `sources/` refer to. The Boost Software
-License is compatible with the GPL, so those parts may be redistributed as
-part of ADLplug-Next with their notices intact.
+The parts developed for the original ADLplug remain available from their authors under the **Boost Software License 1.0** (see `LICENSES/BSL-1.0.txt`), which is what the Boost notices in `sources/` refer to. The Boost Software License is compatible with the GPL, so those parts may be redistributed as part of ADLplug-Next with their notices intact.
 
-Every file names its copyright holders and its license in the machine-readable
-form of the [REUSE specification](https://reuse.software/spec-3.3/): in a
-comment at its top, or, for the files that cannot hold one, such as images and
-fonts, in `REUSE.toml`. A file that came from ADLplug keeps its original
-notice, and its header tells ADLplug's part from what ADLplug-Next changed.
-The license texts are in `LICENSES/`, and the CI checks every file with
-`reuse lint`.
+Every file names its copyright holders and its license in the machine-readable form of the [REUSE specification](https://reuse.software/spec-3.3/): in a comment at its top, or, for the files that cannot hold one, such as images and fonts, in `REUSE.toml`. A file that came from ADLplug keeps its original notice, and its header tells ADLplug's part from what ADLplug-Next changed. The license texts are in `LICENSES/`, and the CI checks every file with `reuse lint`.
 
-The binaries (the built plugins and programs) are distributed under GPLv3,
-not GPLv3-or-later, because:
-- the bundled ASIO and AAX SDKs are available under GPLv3, but not
-  GPLv3-or-later;
-- JUCE is used under the **AGPLv3** option of its dual licence (two licenses
-  to choose from).
+The binaries (the built plugins and programs) are distributed under GPLv3, not GPLv3-or-later, because:
+- the bundled ASIO and AAX SDKs are available under GPLv3, but not GPLv3-or-later;
+- JUCE is used under the **AGPLv3** option of its dual licence (two licenses to choose from).
 
-GPLv3 §13 explicitly permits combining a GPLv3 work with an AGPLv3 work; the
-AGPLv3's clause on interaction over a network then applies to the
-combination. For an audio plugin this has no practical effect, but it is why
-the binaries cannot be described as "GPLv3 only".
+GPLv3 §13 explicitly permits combining a GPLv3 work with an AGPLv3 work; the AGPLv3's clause on interaction over a network then applies to the combination. For an audio plugin this has no practical effect, but it is why the binaries cannot be described as "GPLv3 only".
 
 | Files                                      | License                                                    |
 | ------------------------------------------ | ---------------------------------------------------------- |
@@ -748,5 +437,4 @@ the binaries cannot be described as "GPLv3 only".
 | `resources/ui/cores/ESFMu.png`             | GNU LGPL v2.1+ (ESFMu's logo, from its repository)         |
 | `docs/manual`                              | Free Art License 1.3 or CC BY-SA 4.0                       |
 
-ASIO is a trademark and software of Steinberg Media Technologies GmbH.
-AAX is a trademark of Avid Technology, Inc.
+ASIO is a trademark and software of Steinberg Media Technologies GmbH. AAX is a trademark of Avid Technology, Inc.
