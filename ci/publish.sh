@@ -10,8 +10,10 @@
 #   ci/publish.sh fuzzing
 #   ci/publish.sh assemble <artifacts> <assets> <notes>
 #   ci/publish.sh release <assets> <notes>
+#   ci/publish.sh draft <assets> <notes>
 #
-# The publish job of CI on a push to main (.github/workflows/ci.yml).
+# The publish job of CI on a push to main, and its release job on the push of a
+# tag v<version> (.github/workflows/ci.yml).
 #
 # fuzzing stops the release while the daily fuzzing fails: the last run of
 # .github/workflows/fuzz.yml on main that passed or failed decides, and a
@@ -25,21 +27,39 @@
 # A job that makes some fails when it has none to keep, except the jobs of
 # AVX-512, which end without any when none of their tries found a runner with
 # AVX-512 (.github/workflows/ci.yml); and a release without them would say
-# nothing of what it lacks. Then it merges the packs of both chips that
-# ci/package.sh made into one archive for each system and instruction set,
-# ADLplug-Next-<version>-<system>.zip or .tar.xz, where <version> is the version
-# to show with dashes for its + and the dot before git. With the deb and rpm
-# packages of ci/package.sh and ci/package-rpm.sh, the archives go into
-# <assets>, which SHA256SUMS lists. The release notes, written to <notes>, give
-# the version, the commit, the commits since the tag nightly, the requirements
-# and the cautions.
+# nothing of what it lacks. For a tag, it checks that the tag names the version
+# its commit holds (cmake/Version.cmake: v2.2.0 for 2.2.0), that the version is
+# a release's, an even minor number other than 0 with an even patch number,
+# shown as it is, and that docs/release-notes/<version>.md is there. Then it
+# merges the packs of both chips that ci/package.sh made into one archive for
+# each system and instruction set, ADLplug-Next-<version>-<system>.zip or
+# .tar.xz, where <version> is the version to show with dashes for its + and the
+# dot before git. With the deb and rpm packages of ci/package.sh and
+# ci/package-rpm.sh, and an archive of the sources with the submodules,
+# ADLplug-Next-<version>-source.tar.xz (ci/source-archive.sh), the archives go
+# into <assets>, which SHA256SUMS lists. The notes, written to <notes>, give for
+# the Nightly the version, the commit and the commits since the tag nightly, and
+# for a release the notes of docs/release-notes/<version>.md (but for the
+# comment at their top, which names their license), the version and the commit;
+# then, for both, the files, the requirements and the cautions.
 #
 # release replaces the pre-release "Nightly" with those: the release and the tag
 # nightly are deleted, and made again on the commit built ($GITHUB_SHA), with gh
 # and the token of the job.
+#
+# draft makes the release of the tag from those, as a draft, which only the
+# maintainer sees until they read it and publish it by hand. A draft of the same
+# tag that an earlier run left is replaced; a release that is published already
+# is left as it is, and the job fails. The tag stays as it was pushed.
 set -euo pipefail
 
 homepage=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY
+
+# The tag of the release this run is for, if it is for one.
+tag=""
+case ${GITHUB_REF:-} in
+  refs/tags/v*) tag=${GITHUB_REF#refs/tags/} ;;
+esac
 
 assemble() {  # artifacts assets notes
   local artifacts=$1 assets=$2 notes=$3
@@ -83,6 +103,27 @@ assemble() {  # artifacts assets notes
     { read -r version; read -r display; } < "$work/$label/version.txt"
     rm "$work/$label/version.txt"
   done
+
+  local release_notes=""
+  if [ -n "$tag" ]; then
+    local minor patch
+    if [ "$tag" != "v$version" ]; then
+      echo "error: the tag $tag names another version than its commit holds, $version (cmake/Version.cmake)" >&2
+      exit 1
+    fi
+    IFS=. read -r _ minor patch <<< "$version"
+    if [ "$minor" -eq 0 ] || [ $((minor % 2)) -ne 0 ] || [ $((patch % 2)) -ne 0 ] ||
+       [ "$display" != "$version" ]; then
+      echo "error: $display is no version of a release, which has an even minor number other than 0 and an even patch number, and is shown as it is" >&2
+      exit 1
+    fi
+    release_notes=docs/release-notes/$version.md
+    if [ ! -f "$release_notes" ]; then
+      echo "error: $release_notes, the notes of the release, is not there" >&2
+      exit 1
+    fi
+  fi
+
   local file_version=${display/+/-}
   file_version=${file_version/.git/-git}
 
@@ -101,24 +142,36 @@ assemble() {  # artifacts assets notes
   for package in "$artifacts"/*/*.deb "$artifacts"/*/*.rpm; do
     cp "$package" "$assets/"
   done
+  # The sources of the binaries, the submodules among them.
+  bash "$(dirname "$0")/source-archive.sh" \
+    "$assets/ADLplug-Next-$file_version-source.tar.xz" "ADLplug-Next-$file_version"
   (cd "$assets" && sha256sum -- * > SHA256SUMS)
 
   local previous
-  previous=$(git ls-remote origin refs/tags/nightly | cut -f 1)
   {
-    echo "Development builds of ADLplug-Next and OPNplug-Next, version \`$display\`,"
-    echo "from commit [${GITHUB_SHA:0:7}]($homepage/commit/$GITHUB_SHA) ([run]($homepage/actions/runs/$GITHUB_RUN_ID))."
-    echo
-    echo "## Changes"
-    echo
-    if [ -n "$previous" ] && git merge-base --is-ancestor "$previous" "$GITHUB_SHA" 2> /dev/null; then
-      if [ "$previous" = "$GITHUB_SHA" ]; then
-        echo "None since the last Nightly."
-      else
-        git log --first-parent --format="- %s ([%h]($homepage/commit/%H))" "$previous..$GITHUB_SHA"
-      fi
+    if [ -n "$release_notes" ]; then
+      # The notes of the release, without the comment at their top and the blank
+      # lines after it.
+      awk 'NR == 1 && /^<!--/ { comment = 1 } comment { if (/-->/) comment = 0; next } { print }' \
+        "$release_notes" | sed '/./,$!d'
+      echo
+      echo "Version \`$version\`, from commit [${GITHUB_SHA:0:7}]($homepage/commit/$GITHUB_SHA) ([run]($homepage/actions/runs/$GITHUB_RUN_ID))."
     else
-      git log --first-parent --max-count 20 --format="- %s ([%h]($homepage/commit/%H))" "$GITHUB_SHA"
+      previous=$(git ls-remote origin refs/tags/nightly | cut -f 1)
+      echo "Development builds of ADLplug-Next and OPNplug-Next, version \`$display\`,"
+      echo "from commit [${GITHUB_SHA:0:7}]($homepage/commit/$GITHUB_SHA) ([run]($homepage/actions/runs/$GITHUB_RUN_ID))."
+      echo
+      echo "## Changes"
+      echo
+      if [ -n "$previous" ] && git merge-base --is-ancestor "$previous" "$GITHUB_SHA" 2> /dev/null; then
+        if [ "$previous" = "$GITHUB_SHA" ]; then
+          echo "None since the last Nightly."
+        else
+          git log --first-parent --format="- %s ([%h]($homepage/commit/%H))" "$previous..$GITHUB_SHA"
+        fi
+      else
+        git log --first-parent --max-count 20 --format="- %s ([%h]($homepage/commit/%H))" "$GITHUB_SHA"
+      fi
     fi
     echo
     cat << 'EOF'
@@ -130,6 +183,7 @@ assemble() {  # artifacts assets notes
 - `adlplug-next_*_amd64v3.deb`, `opnplug-next_*_amd64v3.deb`: packages for Ubuntu 26.04 or later.
 - `adlplug-next-*.x86_64_v3.rpm`, `opnplug-next-*.x86_64_v3.rpm`: packages for RHEL and AlmaLinux 10 or later and openSUSE.
 - `*-windows-x86_64-avx512.zip`, `*-linux-x86_64-avx512.tar.xz`, `*_amd64v4.deb`, `*.x86_64_v4.rpm`: the same, for processors with AVX-512.
+- `*-source.tar.xz`: the sources these were built from, the submodules included, as their commits have them; CMake applies the patches of `patches/` when it configures them.
 - `SHA256SUMS`: the SHA-256 of every file.
 
 Each archive and package has the licenses of the binaries, and each plugin the terms of its instrument banks.
@@ -142,8 +196,11 @@ Each archive and package has the licenses of the binaries, and each plugin the t
 - The macOS files are not notarized. Remove the quarantine before use, for example `xattr -dr com.apple.quarantine ADLplug-Next.vst3`.
 - The AAX plugins have no PACE signature, so only Pro Tools Developer loads them.
 - The deb packages are for Ubuntu. Debian's dpkg does not know `Architecture-Variant`, so it would install the `amd64v3` and `amd64v4` packages on any processor.
-- These builds are replaced by the next Nightly. An odd minor version marks a development version.
+- LV2 has no major version, so an LV2 host takes a bundle of the builds numbered 1.99.N, as those before 2.1.0 were, for a newer version than any 2.x: remove any 1.99.N bundle of ADLplug-Next or OPNplug-Next that you installed by hand.
 EOF
+    if [ -z "$release_notes" ]; then
+      echo "- These builds are replaced by the next Nightly. An odd minor version marks a development version."
+    fi
   } > "$notes"
   cat "$notes"
   ls -l "$assets"
@@ -157,6 +214,27 @@ release() {  # assets notes
   gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/nightly" 2> /dev/null || true
   gh release create nightly --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
     --title "Nightly $display" --notes-file "$notes" "$assets"/*
+}
+
+draft() {  # assets notes
+  local assets=$1 notes=$2
+  if [ -z "$tag" ]; then
+    echo "error: a draft is made for the push of a tag v<version>, and ${GITHUB_REF:-nothing} is none" >&2
+    exit 1
+  fi
+  local state
+  state=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2> /dev/null || true)
+  case $state in
+    true)
+      gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --yes
+      ;;
+    false)
+      echo "error: the release $tag is published already, and stays as it is" >&2
+      exit 1
+      ;;
+  esac
+  gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+    --title "ADLplug-Next ${tag#v}" --notes-file "$notes" "$assets"/*
 }
 
 fuzzing() {
@@ -187,5 +265,6 @@ case ${1:-} in
   fuzzing) fuzzing ;;
   assemble) assemble "$2" "$3" "$4" ;;
   release) release "$2" "$3" ;;
-  *) echo "usage: ci/publish.sh fuzzing | assemble <artifacts> <assets> <notes> | release <assets> <notes>" >&2; exit 2 ;;
+  draft) draft "$2" "$3" ;;
+  *) echo "usage: ci/publish.sh fuzzing | assemble <artifacts> <assets> <notes> | release <assets> <notes> | draft <assets> <notes>" >&2; exit 2 ;;
 esac

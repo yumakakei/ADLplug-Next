@@ -38,7 +38,8 @@
 # The reuse job checks with reuse lint, from Ubuntu's reuse package, that every
 # file names its copyright holders and license (see REUSE.toml and LICENSES/).
 #
-# A push to main also makes the Nightly release:
+# A push to main also makes the Nightly release, and the push of a tag
+# v<version>, on a release branch, a draft of the release of that version:
 #  - the Release builds are packed, with a deb package from each Ubuntu build
 #    (ci/package.sh);
 #  - an AlmaLinux 10 container builds and tests the Release configurations for
@@ -48,15 +49,23 @@
 #    jobs, each on the first of the runners it tries that has AVX-512;
 #  - builds without the emulator cores that can be left out check that other
 #    cores play in their place (the render.fallback tests);
-#  - when every job of the run has passed, and the daily fuzzing passed its
-#    last run, the publish job checks that every archive and package is there
-#    and replaces the pre-release "Nightly" with the archive of each system, the
-#    packages and SHA256SUMS, and moves the tag nightly to the commit
-#    (ci/publish.sh).
-# Only the publish job can write to the repository. The one action,
-# actions/upload-artifact, keeps the pictures of the editor and the packs; it
-# is pinned to the commit of its release. The publish job downloads the packs
-# with gh.
+#  - for main, when every job of the run has passed, and the daily fuzzing
+#    passed its last run, the publish job checks that every archive and package
+#    is there and replaces the pre-release "Nightly" with the archive of each
+#    system, the packages, an archive of the sources with the submodules
+#    (ci/source-archive.sh) and SHA256SUMS, and moves the tag nightly to the
+#    commit (ci/publish.sh);
+#  - for a tag, when every job of the run has passed, the release job checks
+#    that the tag names the version of its commit, which a release branch holds
+#    in cmake/Version.cmake, and makes a draft of the release from the same
+#    files, with the notes of docs/release-notes/<version>.md at the top. A
+#    draft is not public: the maintainer reads it and publishes it by hand. The
+#    daily fuzzing fuzzes main; a release branch is fuzzed by hand (fuzz.yml)
+#    before its tag is pushed.
+# Only the publish and release jobs can write to the repository. The one
+# action, actions/upload-artifact, keeps the pictures of the editor and the
+# packs; it is pinned to the commit of its release. The publish and release
+# jobs download the packs with gh.
 
 name: CI
 
@@ -117,12 +126,12 @@ jobs:
       - name: Test
         run: bash ci/test.sh "${{ matrix.preset }}"
 
-      - name: Pack for the Nightly release
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && endsWith(matrix.preset, '-release') }}
+      - name: Pack for the release
+        if: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && endsWith(matrix.preset, '-release') }}
         run: bash ci/package.sh "${{ matrix.preset }}" "${{ matrix.arch }}" package
 
       - name: Keep the pack
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && endsWith(matrix.preset, '-release') }}
+        if: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && endsWith(matrix.preset, '-release') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package-${{ matrix.os }}-${{ matrix.arch }}-${{ matrix.preset }}
@@ -379,7 +388,7 @@ jobs:
 
   fallback:
     name: ${{ matrix.preset }} without ${{ matrix.without }}
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-26.04
     timeout-minutes: 120
     strategy:
@@ -426,7 +435,7 @@ jobs:
 
   rpm:
     name: rpm ${{ matrix.preset }} (almalinux:10, ${{ matrix.arch }})
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-26.04
     # AlmaLinux 10.3 of 2026-11-16; move the digest to update it.
     container: almalinux:10@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375
@@ -470,7 +479,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # **AVX-512, on a runner that has it.** The Nightly release has the Release
+  # **AVX-512, on a runner that has it.** A release, the Nightly too, has the Release
   # builds for AVX-512 as well (x86-64-v4, ADLplug_ARCH=avx512), made by the three
   # jobs below, each of which builds both plugins; what a push to any branch
   # checks is built by the jobs above. Such a build runs what it builds -- the bank
@@ -487,13 +496,13 @@ jobs:
   # already, by an earlier try of the run, or finds no AVX-512 on its runner, ends
   # after its first step, in seconds, and the next try gets a runner of its own;
   # so do the tries after the one that built. Even at one time in five, all thirty
-  # miss about once in a thousand runs (0.8^30 is 0.12 %); then the publish job
-  # finds the packs missing and makes no Nightly (ci/publish.sh assemble). A try
+  # miss about once in a thousand runs (0.8^30 is 0.12 %); then the publish or the
+  # release job finds the packs missing and makes nothing (ci/publish.sh assemble). A try
   # that fails stops those after it (fail-fast), since what failed is the build
   # and not the runner.
   avx512-windows:
     name: AVX-512 Release (windows-2025-vs2026, try ${{ matrix.try }})
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: windows-2025-vs2026
     timeout-minutes: 150
     permissions:
@@ -604,7 +613,7 @@ jobs:
 
   avx512-ubuntu:
     name: AVX-512 Release (ubuntu-26.04, try ${{ matrix.try }})
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-26.04
     timeout-minutes: 150
     permissions:
@@ -622,7 +631,7 @@ jobs:
 
   avx512-rpm:
     name: AVX-512 rpm (almalinux:10, try ${{ matrix.try }})
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-26.04
     # The container of the rpm job above.
     container: almalinux:10@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375
@@ -705,11 +714,14 @@ jobs:
     steps:
       - name: Check out
         run: |
+          # The commit with its whole history, the submodules at depth 1, which
+          # the archive of the sources is made from.
           git config --global core.autocrlf false
           git -c init.defaultBranch=main init --quiet
           git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
           git fetch --no-tags --quiet origin "$GITHUB_SHA"
           git checkout --quiet --detach "$GITHUB_SHA"
+          git submodule update --init --depth 1 --jobs 4
           git log -1 --format='%H %s'
 
       - name: Check the daily fuzzing
@@ -729,3 +741,43 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash ci/publish.sh release assets notes.md
+
+  # The release of a version, made a draft that only the maintainer sees until it
+  # is published by hand. The tag has to name the version that its commit holds
+  # (cmake/Version.cmake), a release number with an even minor and an even patch
+  # number, and docs/release-notes/<version>.md has to be there; ci/publish.sh
+  # checks both before it makes anything.
+  release:
+    name: Release draft
+    needs: [build, reuse, fallback, rpm, avx512-windows, avx512-ubuntu, avx512-rpm, sanitize, msan, tidy]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+
+    steps:
+      - name: Check out
+        run: |
+          # As the publish job does: the commit, and the submodules at depth 1.
+          git config --global core.autocrlf false
+          git -c init.defaultBranch=main init --quiet
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --no-tags --quiet origin "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+          git submodule update --init --depth 1 --jobs 4
+          git log -1 --format='%H %s'
+
+      - name: Download the packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --dir artifacts --pattern 'package-*'
+
+      - name: Assemble the release
+        run: bash ci/publish.sh assemble artifacts assets notes.md
+
+      - name: Make the draft of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ci/publish.sh draft assets notes.md
