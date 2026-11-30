@@ -41,7 +41,10 @@
 # the Nightly the version, the commit and the commits since the tag nightly, and
 # for a release the notes of docs/release-notes/<version>.md (but for the
 # comment at their top, which names their license), the version and the commit;
-# then, for both, the files, the requirements and the cautions.
+# then, for both, the files, how to check them (SHA256SUMS, the attestations
+# that the publish and release jobs make, and for a release SHA256SUMS.sig, which
+# the maintainer signs and adds by hand before publishing the draft), the
+# requirements and the cautions.
 #
 # release replaces the pre-release "Nightly" with those: the release and the tag
 # nightly are deleted, and made again on the commit built ($GITHUB_SHA), with gh
@@ -188,6 +191,16 @@ assemble() {  # artifacts assets notes
 
 Each archive and package has the licenses of the binaries, and each plugin the terms of its instrument banks.
 
+## Checking the files
+
+EOF
+    echo "- \`sha256sum -c --ignore-missing SHA256SUMS\` checks the files you downloaded against SHA256SUMS."
+    echo "- \`gh attestation verify <file> --repo $GITHUB_REPOSITORY\` checks that the file was built by the CI of this repository; the attestation names the commit and the run."
+    if [ -n "$release_notes" ]; then
+      echo "- \`SHA256SUMS.sig\` is SHA256SUMS signed by Yuma Kakei with the OpenPGP key \`6BA5 7BD3 DF9F A0AC 0975 B1FB A87C 68D2 712A E478\`, from https://yumakakei.jp/.well-known/pgp-key.txt, keys.openpgp.org or keyserver.ubuntu.com. With the key imported, \`gpg --verify SHA256SUMS.sig SHA256SUMS\` checks it."
+    fi
+    echo
+    cat << 'EOF'
 ## Requirements and cautions
 
 - Every x86-64 build needs a processor with AVX2 (x86-64-v3): Intel Haswell, AMD Zen or later. The AVX-512 builds (`x86_64-avx512`, `amd64v4`, `x86_64_v4`) need AVX-512 as well (x86-64-v4: AVX-512 F, BW, CD, DQ and VL), which Intel's Core processors of Ice Lake, Tiger Lake and Rocket Lake have, as do most of Intel's server processors since Skylake-SP and AMD's since Zen 4; Intel's Core processors from Alder Lake to Arrow Lake do not. A host that loads a build on a processor without what it needs crashes, even while it scans for plugins.

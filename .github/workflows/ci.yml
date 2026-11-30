@@ -62,10 +62,13 @@
 #    draft is not public: the maintainer reads it and publishes it by hand. The
 #    daily fuzzing fuzzes main; a release branch is fuzzed by hand (fuzz.yml)
 #    before its tag is pushed.
-# Only the publish and release jobs can write to the repository. The one
-# action, actions/upload-artifact, keeps the pictures of the editor and the
-# packs; it is pinned to the commit of its release. The publish and release
-# jobs download the packs with gh.
+# Only the publish and release jobs can write to the repository, and only they
+# can attest what they publish. Two actions are used, each pinned to the commit
+# of its release: actions/upload-artifact, which keeps the pictures of the
+# editor and the packs, and actions/attest, with which the publish and release
+# jobs attest that every file they publish was built by this workflow, which gh
+# attestation verify checks. The publish and release jobs download the packs
+# with gh.
 
 name: CI
 
@@ -710,6 +713,8 @@ jobs:
     permissions:
       contents: write
       actions: read
+      id-token: write
+      attestations: write
 
     steps:
       - name: Check out
@@ -737,6 +742,12 @@ jobs:
       - name: Assemble the release
         run: bash ci/publish.sh assemble artifacts assets notes.md
 
+      - name: Attest the files
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: 'assets/*'
+          create-storage-record: false
+
       - name: Replace the Nightly release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -756,6 +767,8 @@ jobs:
     permissions:
       contents: write
       actions: read
+      id-token: write
+      attestations: write
 
     steps:
       - name: Check out
@@ -776,6 +789,12 @@ jobs:
 
       - name: Assemble the release
         run: bash ci/publish.sh assemble artifacts assets notes.md
+
+      - name: Attest the files
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: 'assets/*'
+          create-storage-record: false
 
       - name: Make the draft of the release
         env:
