@@ -75,6 +75,7 @@ ADLplug-Next と OPNplug-Next は，ADLplug や OPNplug とは別のプラグイ
 
 - [リリース](https://github.com/yumakakei/ADLplug-Next/releases): ADLplug-Next と OPNplug-Next のビルドの配布ページです．[Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly) プレリリースも，ここから入手できます．
 - [Issues](https://github.com/yumakakei/ADLplug-Next/issues): 不具合の報告や，改善の提案を受け付けています．
+- [貢献の手引き](CONTRIBUTING.ja.md) と [行動規範](CODE_OF_CONDUCT.ja.md): 不具合の報告やプルリクエストについて，このプロジェクトがお願いしていることと，参加するすべての人に守っていただくことです．
 - バンクエディタ（音色バンクを作ったり編集したりするソフト）: ADLplug-Next 向けの [OPL3 Bank Editor](https://github.com/Wohlstand/OPL3BankEditor) と，OPNplug-Next 向けの [OPN2 Bank Editor](https://github.com/Wohlstand/OPN2BankEditor)
 - アップストリーム（ADLplug-Next のもとになったソフトや，土台にしているライブラリ）:
   - [ADLplug](https://github.com/jpcima/ADLplug): ADLplug-Next のもとになったプラグインです．ユーザーマニュアル（[英語](http://jpcima.sdf1.org/software/documentation/ADLplug/manual/en/manual.html)・[フランス語](http://jpcima.sdf1.org/software/documentation/ADLplug/manual/fr/manual.html)）は ADLplug 1.0 向けに書かれたものです．インストール方法とエミュレータの一覧は古くなっていて，ADLplug-Next で加わった機能も載っていません．

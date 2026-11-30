@@ -75,6 +75,7 @@ ADLplug-Next and OPNplug-Next are plugins separate from ADLplug and OPNplug. The
 
 - [Releases](https://github.com/yumakakei/ADLplug-Next/releases): the builds of ADLplug-Next and OPNplug-Next to download, among them the [Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly) pre-release
 - [Issues](https://github.com/yumakakei/ADLplug-Next/issues): to report a bug or suggest a change
+- [Contributing](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md): what the project asks of bug reports and pull requests, and of everyone who takes part
 - Bank editors (programs that make and edit instrument banks): [OPL3 Bank Editor](https://github.com/Wohlstand/OPL3BankEditor) for ADLplug-Next and [OPN2 Bank Editor](https://github.com/Wohlstand/OPN2BankEditor) for OPNplug-Next
 - Upstream (the projects that ADLplug-Next comes from and builds on):
   - [ADLplug](https://github.com/jpcima/ADLplug), the original that ADLplug-Next modifies. Its user manual, in [English](http://jpcima.sdf1.org/software/documentation/ADLplug/manual/en/manual.html) and [French](http://jpcima.sdf1.org/software/documentation/ADLplug/manual/fr/manual.html), was written for ADLplug 1.0: its instructions for installing and its list of emulators are out of date, and it knows nothing of what ADLplug-Next has added.
