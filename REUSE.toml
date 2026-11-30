@@ -126,18 +126,9 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "OFL-1.1-RFN"
 
-# The user manual: the HTML is generated from manual.txt, which names the same
-# holders and license, and the pictures and sounds are part of it.
-[[annotations]]
-path = "docs/manual/en/manual.html"
-precedence = "override"
-SPDX-FileCopyrightText = [
-    "2018-2019 Jean Pierre Cimalando",
-    "2018 Olivier Humbert",
-    "2019 Bruce Sutherland",
-]
-SPDX-License-Identifier = "LAL-1.3 OR CC-BY-SA-4.0"
-
+# ADLplug's user manual, kept in French: the HTML is generated from manual.txt,
+# which names the same holders and license, and the pictures and sounds are part
+# of it; the manuals of ADLplug-Next use some of them as well.
 [[annotations]]
 path = "docs/manual/fr/manual.html"
 precedence = "override"
@@ -166,3 +157,53 @@ path = [
 precedence = "override"
 SPDX-FileCopyrightText = "2018 Jean Pierre Cimalando"
 SPDX-License-Identifier = "LAL-1.3 OR CC-BY-SA-4.0"
+
+# The pictures of the manuals of ADLplug-Next (en/manual.md, ja/manual.md):
+# captures by Yuma Kakei of the plugins' windows, which the plugins' own code
+# drew into images, whole or cut down to one part of them. The interfaces they
+# show come in part from ADLplug and OPNplug, whose graphics are under the Boost
+# Software License, and in part from ADLplug-Next, whose changes are under the
+# GPL; the Resampling window is ADLplug-Next's alone. The pictures themselves
+# are under the license of the manual. The buttons with icons, in the whole
+# windows and among ADLplug-Next's chips, are images of Noto Emoji, under the
+# Apache License 2.0 (resources/ui/noto-emoji).
+[[annotations]]
+path = [
+    "docs/manual/resources/adlplug-next.png",
+    "docs/manual/resources/adlplug-next-chips.png",
+    "docs/manual/resources/opnplug-next.png",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+    "2018-2019 Jean Pierre Cimalando",
+    "2026 Yuma Kakei <yumasansansan@gmail.com>",
+    "Google Inc.",
+]
+SPDX-License-Identifier = "BSL-1.0 AND GPL-3.0-or-later AND Apache-2.0 AND (LAL-1.3 OR CC-BY-SA-4.0)"
+
+[[annotations]]
+path = [
+    "docs/manual/resources/adlplug-next-algorithm.png",
+    "docs/manual/resources/adlplug-next-algorithms.png",
+    "docs/manual/resources/adlplug-next-global.png",
+    "docs/manual/resources/adlplug-next-operator.png",
+    "docs/manual/resources/adlplug-next-tuning.png",
+    "docs/manual/resources/opnplug-next-algorithm.png",
+    "docs/manual/resources/opnplug-next-algorithms.png",
+    "docs/manual/resources/opnplug-next-chips.png",
+    "docs/manual/resources/opnplug-next-global.png",
+    "docs/manual/resources/opnplug-next-operator.png",
+    "docs/manual/resources/opnplug-next-tuning.png",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+    "2018-2019 Jean Pierre Cimalando",
+    "2026 Yuma Kakei <yumasansansan@gmail.com>",
+]
+SPDX-License-Identifier = "BSL-1.0 AND GPL-3.0-or-later AND (LAL-1.3 OR CC-BY-SA-4.0)"
+
+[[annotations]]
+path = "docs/manual/resources/resampling.png"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Yuma Kakei <yumasansansan@gmail.com>"
+SPDX-License-Identifier = "GPL-3.0-or-later AND (LAL-1.3 OR CC-BY-SA-4.0)"

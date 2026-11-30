@@ -74,6 +74,7 @@ ADLplug-Next と OPNplug-Next は，ADLplug や OPNplug とは別のプラグイ
 ## リンク集
 
 - [リリース](https://github.com/yumakakei/ADLplug-Next/releases): ADLplug-Next と OPNplug-Next のビルドの配布ページです．[Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly) プレリリースも，ここから入手できます．
+- [ユーザーガイド](docs/manual/ja/manual.md)（[英語](docs/manual/en/manual.md)）: ADLplug-Next と OPNplug-Next の使い方を説明しています．
 - [Issues](https://github.com/yumakakei/ADLplug-Next/issues): 不具合の報告や，改善の提案を受け付けています．
 - [貢献の手引き](CONTRIBUTING.ja.md) と [行動規範](CODE_OF_CONDUCT.ja.md): 不具合の報告やプルリクエストについて，このプロジェクトがお願いしていることと，参加するすべての人に守っていただくことです．
 - バンクエディタ（音色バンクを作ったり編集したりするソフト）: ADLplug-Next 向けの [OPL3 Bank Editor](https://github.com/Wohlstand/OPL3BankEditor) と，OPNplug-Next 向けの [OPN2 Bank Editor](https://github.com/Wohlstand/OPN2BankEditor)

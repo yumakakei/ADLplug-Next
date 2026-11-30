@@ -1,14 +1,22 @@
 # SPDX-FileCopyrightText: 2018-2019 Jean Pierre Cimalando
-# SPDX-License-Identifier: BSL-1.0
+# SPDX-FileCopyrightText: 2026 Yuma Kakei <yumasansansan@gmail.com>
+# SPDX-License-Identifier: BSL-1.0 AND GPL-3.0-or-later
 #
-# This file comes from ADLplug, which gave it no notice of its own; it is under
-# ADLplug's license, the Boost Software License 1.0 (LICENSES/BSL-1.0.txt). The
-# SPDX lines name its copyright holder and license in the machine-readable form
-# of the REUSE specification.
+# This file comes from ADLplug and was modified for ADLplug-Next. ADLplug gave
+# it no notice of its own; it was under ADLplug's license, the Boost Software
+# License 1.0 (LICENSES/BSL-1.0.txt). The SPDX lines name the copyright holders
+# and licenses in the machine-readable form of the REUSE specification:
+# ADLplug's part is under the Boost Software License 1.0, and ADLplug-Next's
+# changes are under the GNU General Public License, version 3 or any later
+# version (LICENSES/GPL-3.0-or-later.txt).
+#
+# It builds the French manual, ADLplug 1.0's, from its AsciiDoc with
+# asciidoctor, and installs it. The manuals of ADLplug-Next and OPNplug-Next,
+# en/manual.md and ja/manual.md, are Markdown, which needs no building.
 
 PREFIX = /usr/local
 DOCDIR = $(PREFIX)/share/doc
-LANGS = fr en
+LANGS = fr
 
 all:
 	$(foreach lang,$(LANGS),$(MAKE) -C $(lang);)
