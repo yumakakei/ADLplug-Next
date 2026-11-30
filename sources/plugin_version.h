@@ -16,12 +16,14 @@
 // version (LICENSES/GPL-3.0-or-later.txt).
 
 #pragma once
-// The version of ADLplug-Next, which cmake/Version.cmake finds in the git
-// history. JucePlugin_VersionString, from juce_add_plugin(), has the numbers,
-// and ADLPLUG_VERSION_DISPLAY adds the time and the hash of the commit.
+// The version of ADLplug-Next, which cmake/Version.cmake works out.
+// JucePlugin_VersionString, from juce_add_plugin(), has the numbers, and
+// ADLPLUG_VERSION_DISPLAY adds the time and the hash of the commit to a
+// development version.
 #include <JuceHeader.h>
 
 #define ADLplug_Version JucePlugin_VersionString
 #define ADLplug_VersionDisplay ADLPLUG_VERSION_DISPLAY
-// An odd minor number marks a development version. For #if.
-#define ADLplug_VersionDevelopment ((JucePlugin_VersionCode >> 8) & 1)
+// An odd minor or patch number marks a development version, as LV2 reads them:
+// 2.1.N on main, and 2.2.1 on a release branch between 2.2.0 and 2.2.2. For #if.
+#define ADLplug_VersionDevelopment ((((JucePlugin_VersionCode >> 8) | JucePlugin_VersionCode) & 1) != 0)
