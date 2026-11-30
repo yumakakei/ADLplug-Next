@@ -293,17 +293,6 @@ Main_Component::Main_Component (AdlplugAudioProcessor &proc, Parameter_Block &pb
 
     label15->setBounds (611, 80, 48, 20);
 
-    label5 = std::make_unique<Label> ("new label",
-                             TRANS("Percussion key"));
-    addAndMakeVisible (label5.get());
-    label5->setFont (FontOptions (14.0f).withStyle ("Regular"));
-    label5->setJustificationType (Justification::centredLeft);
-    label5->setEditable (false, false, false);
-    label5->setColour (TextEditor::textColourId, Colours::black);
-    label5->setColour (TextEditor::backgroundColourId, Colour (0x00000000));
-
-    label5->setBounds (590, 348, 104, 20);
-
     cb_percussion_key = std::make_unique<ComboBox> ("new combo box");
     addAndMakeVisible (cb_percussion_key.get());
     cb_percussion_key->setEditableText (false);
@@ -687,7 +676,6 @@ Main_Component::~Main_Component()
     label14 = nullptr;
     sl_num_chips = nullptr;
     label15 = nullptr;
-    label5 = nullptr;
     cb_percussion_key = nullptr;
     label17 = nullptr;
     sl_veloffset = nullptr;

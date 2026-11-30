@@ -39,6 +39,9 @@ Midi_Keyboard_Ex::Midi_Keyboard_Ex(MidiKeyboardState &state, Orientation orienta
     : MidiKeyboardComponent(state, orientation),
       designated_note_color_(static_cast<std::uint8_t>(245), 0, 41, 0.5f)
 {
+    // Middle C, MIDI note 60, is C4, as the menu of percussion keys names it
+    // (generic_main_component.tcc), rather than JUCE's C3.
+    setOctaveForMiddleC(4);
 }
 
 void Midi_Keyboard_Ex::highlight_note(unsigned note, unsigned velocity)

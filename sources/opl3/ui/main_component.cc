@@ -484,17 +484,6 @@ Main_Component::Main_Component (AdlplugAudioProcessor &proc, Parameter_Block &pb
 
     sl_num_4ops->setBounds (659, 104, 76, 20);
 
-    label5 = std::make_unique<Label> ("new label",
-                             TRANS("Percussion key"));
-    addAndMakeVisible (label5.get());
-    label5->setFont (FontOptions (14.0f).withStyle ("Regular"));
-    label5->setJustificationType (Justification::centredLeft);
-    label5->setEditable (false, false, false);
-    label5->setColour (TextEditor::textColourId, Colours::black);
-    label5->setColour (TextEditor::backgroundColourId, Colour (0x00000000));
-
-    label5->setBounds (590, 372, 104, 20);
-
     cb_percussion_key = std::make_unique<ComboBox> ("new combo box");
     addAndMakeVisible (cb_percussion_key.get());
     cb_percussion_key->setEditableText (false);
@@ -861,7 +850,6 @@ Main_Component::~Main_Component()
     label15 = nullptr;
     label16 = nullptr;
     sl_num_4ops = nullptr;
-    label5 = nullptr;
     cb_percussion_key = nullptr;
     label17 = nullptr;
     label18 = nullptr;
@@ -1369,12 +1357,14 @@ void Main_Component::sliderValueChanged (Slider* sliderThatWasMoved)
         //[UserSliderCode_sl_finetune34] -- add your slider handling code here..
         AudioParameterInt &p = *part.p_voice2ft;
         const double finetune34 = sl->getValue();
-        // Either of the two smallest steps, or the slider in units of 15.625
-        // cents held to what the parameter takes.
+        // Either of the two smallest steps, or the slider's semitones in the
+        // parameter's 64ths of a semitone (1.5625 cents), held to what the
+        // parameter takes. libADLMIDI plays a detune d as
+        // (((d + 128) >> 1) - 64) / 32 semitones, about d / 64.
         const int value =
             (finetune34 > 0 && finetune34 <= 0.000025) ? +1 :
             (finetune34 < 0 && finetune34 >= -0.000025) ? -1 :
-            std::clamp(static_cast<int>(std::lround(finetune34 * (1000.0 / 15.625))), -127, +127);
+            std::clamp(static_cast<int>(std::lround(finetune34 * 64.0)), -127, +127);
         p = value;
         //[/UserSliderCode_sl_finetune34]
     }
@@ -1577,9 +1567,10 @@ void Main_Component::set_instrument_parameters(const Instrument &ins, Notificati
    sl_tune12->setValue(ins.note_offset1, ntf);
    sl_tune34->setValue(ins.note_offset2, ntf);
 
+   // In semitones, from the parameter's 64ths of a semitone (sliderValueChanged).
    const double finetune34 = (ins.second_voice_detune == -1) ? -0.000025 :
                              (ins.second_voice_detune == +1) ? +0.000025 :
-                             ins.second_voice_detune * (15.625 / 1000.0);
+                             ins.second_voice_detune / 64.0;
    sl_finetune34->setValue(finetune34, ntf);
 
    cb_percussion_key->setSelectedId(ins.percussion_key_number + 1, ntf);

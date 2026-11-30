@@ -133,7 +133,8 @@ void Generic_Main_Component<T>::setup_generic_components()
         {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
     // The key of a drum is a byte. libADLMIDI and libOPNMIDI play a key from
     // 128 on as the key 128 below it, which the menu names too; banks such as
-    // Bisqwit's in libADLMIDI have those keys.
+    // Bisqwit's in libADLMIDI have those keys. Middle C, MIDI note 60, is C4,
+    // as the keyboard names it (Midi_Keyboard_Ex).
     for (int key = 0; key < 256; ++key) {
         const int note = key % 128;
         String text = note_names[note % 12] + String(note / 12 - 1);

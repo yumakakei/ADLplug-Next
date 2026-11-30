@@ -123,7 +123,6 @@ private:
     std::unique_ptr<Label> label14;
     std::unique_ptr<Slider> sl_num_chips;
     std::unique_ptr<Label> label15;
-    std::unique_ptr<Label> label5;
     std::unique_ptr<ComboBox> cb_percussion_key;
     std::unique_ptr<Label> label17;
     std::unique_ptr<Slider> sl_veloffset;

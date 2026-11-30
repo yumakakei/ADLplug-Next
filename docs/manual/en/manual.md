@@ -222,7 +222,7 @@ The sliders:
 
 - *Note offset* shifts the notes of the program by whole semitones, from -127 to 127. In ADLplug-Next, *Note offset 1-2* shifts the program (the first voice, in a *2x2 op* program), and *Note offset 3-4* the second voice of a *2x2 op* program.
 - *Fine tune 3-4* (ADLplug-Next) tunes the second voice of a *2x2 op* program apart from the first, by up to about 2 semitones up or down. The number is in semitones.
-- *Percussion key* is the note that a percussion program sounds, whichever key plays it. At *C-1*, it sounds the key that plays it. The list names the notes with middle C (MIDI note 60) as C4. The items from *C-1 (128)* to *G9 (255)* are values that some banks hold; they sound as the notes 128 below them.
+- *Percussion key* is the note that a percussion program sounds, whichever key plays it. At *C-1*, it sounds the key that plays it. The list names the notes as the keyboard does, with middle C (MIDI note 60) as C4. The items from *C-1 (128)* to *G9 (255)* are values that some banks hold; they sound as the notes 128 below them.
 - *Velocity offset*, under *Misc*, from -127 to 127, is added to the velocity of every note the program plays, and the sum is held between 1 and 127.
 
 ## Polyphony
@@ -407,7 +407,7 @@ The pitch bend range is 2 semitones (12 with *MT-32* in ADLplug-Next), and RPN 0
 - The two bars next to them are the level of the output, left above and right below.
 - The keyboard shows in grey the notes held on the channel of the part being edited, and with a red dot the key of the percussion program selected.
 
-The keyboard plays the part being edited. A click plays a note, louder the further down the key it is. The computer's keys play too: the button at the right of the keyboard chooses their layout (*Use QWERTY keys*, *Use QWERTZ keys* or *Use AZERTY keys*), and *+* and *-* move them by octaves. On a QWERTY keyboard, `z` plays C at first, an octave above middle C (MIDI note 72). The keyboard's own labels name middle C as C3.
+The keyboard plays the part being edited. A click plays a note, louder the further down the key it is. The computer's keys play too: the button at the right of the keyboard chooses their layout (*Use QWERTY keys*, *Use QWERTZ keys* or *Use AZERTY keys*), and *+* and *-* move them by octaves. On a QWERTY keyboard, `z` plays C5 at first, an octave above middle C.
 
 ## What is saved, and where
 

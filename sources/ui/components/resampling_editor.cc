@@ -227,8 +227,8 @@ void Resampling_Editor::show_status(const Resampling_Status &status, bool own_fi
     if (status.active) {
         text << "Running, " << rates << ": " << String(status.multiplies, 0)
              << " multiplies a frame and channel, " << String(static_cast<int64>(status.coefficients))
-             << " coefficients (" << megabytes(status.coefficients) << "), the stopband "
-             << String(status.stopband_db, 1) << " dB down.";
+             << " coefficients (" << megabytes(status.coefficients) << "), the stopband at "
+             << String(status.stopband_db, 1) << " dB.";
     }
     else if (!own_filter) {
         text << "The library interpolates, " << rates << ", as chosen.";
