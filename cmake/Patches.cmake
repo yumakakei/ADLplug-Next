@@ -15,7 +15,9 @@
 # number in libADLMIDI (sources/opl3/core), stays.
 #
 # Configuring twice is not an error: a patch that is already in place is left
-# alone. Editing one makes CMake configure again.
+# alone. Editing one makes CMake configure again. The archive of the sources
+# that a release carries (ci/source-archive.sh) holds the submodules as their
+# commits have them, and they are patched there as they are in a checkout.
 
 if(NOT ADLplug_GIT)
   message(FATAL_ERROR
@@ -31,7 +33,11 @@ function(adlplug_patch directory patch)
   if(NOT EXISTS "${file}")
     message(FATAL_ERROR "The patch ${patch} is missing.")
   endif()
-  if(NOT EXISTS "${tree}/.git")
+  # A submodule that was never checked out is an empty directory. One that was
+  # has its .git, and in an archive of the sources (ci/source-archive.sh) it has
+  # its files alone, which git apply patches as it would a checkout.
+  file(GLOB entries LIST_DIRECTORIES true "${tree}/*")
+  if(NOT entries)
     message(FATAL_ERROR
       "${directory} is not a checked-out submodule; the submodules are part of "
       "the sources: git submodule update --init --recursive")
@@ -42,8 +48,13 @@ function(adlplug_patch directory patch)
   # A submodule of a repository that another user checked out is a working tree
   # that git refuses to touch unless it is told the ownership is expected; that
   # is what the CI's containers, which run as root, hand it. The setting lasts
-  # for this one command.
-  set(git "${ADLplug_GIT}" -c "safe.directory=*")
+  # for this one command. git looks for a repository no further up than the
+  # submodule itself: in an archive of the sources, unpacked where a repository
+  # of some other project holds it, git would otherwise take the patch's paths
+  # as paths of that repository and leave the submodule as it was.
+  get_filename_component(above "${tree}" DIRECTORY)
+  set(git "${CMAKE_COMMAND}" -E env "GIT_CEILING_DIRECTORIES=${above}"
+    "${ADLplug_GIT}" -c "safe.directory=*")
 
   # Applying it in reverse would succeed if it were already applied.
   execute_process(COMMAND ${git} apply --reverse --check "${file}"
