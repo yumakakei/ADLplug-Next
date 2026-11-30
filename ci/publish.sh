@@ -46,9 +46,15 @@
 # the maintainer signs and adds by hand before publishing the draft), the
 # requirements and the cautions.
 #
-# release replaces the pre-release "Nightly" with those: the release and the tag
-# nightly are deleted, and made again on the commit built ($GITHUB_SHA), with gh
-# and the token of the job.
+# release replaces the pre-release "Nightly" with those, with gh and the token of
+# the job. The new Nightly is made in full first, as a draft under a tag name of
+# its own, nightly-<run>-<attempt>; only then are the old release and the tag
+# nightly deleted, and the draft takes the tag nightly and is published, which
+# puts the tag on the commit built ($GITHUB_SHA). A draft has no tag until it is
+# published, so a run that fails while it makes its draft, as one did on
+# 2026-11-30 with an HTTP 403 from GitHub after it had deleted the old Nightly,
+# leaves the old Nightly and its tag as they were. Drafts that runs which failed
+# later than that left behind are deleted by the next run.
 #
 # draft makes the release of the tag from those, as a draft, which only the
 # maintainer sees until they read it and publish it by hand. A draft of the same
@@ -223,10 +229,23 @@ release() {  # assets notes
   local assets=$1 notes=$2
   local display
   display=$(sed -n 's/^Development builds of ADLplug-Next and OPNplug-Next, version `\(.*\)`,$/\1/p' "$notes")
+  local draft_tag=nightly-$GITHUB_RUN_ID-${GITHUB_RUN_ATTEMPT:-1}
+
+  # The drafts of earlier runs that failed after making theirs.
+  local stale
+  while read -r stale; do
+    [ -n "$stale" ] || continue
+    gh release delete "$stale" --repo "$GITHUB_REPOSITORY" --yes
+  done < <(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,isDraft \
+             --jq '.[] | select(.isDraft and (.tagName | startswith("nightly-"))) | .tagName')
+
+  gh release create "$draft_tag" --repo "$GITHUB_REPOSITORY" --draft --prerelease \
+    --target "$GITHUB_SHA" --title "Nightly $display" --notes-file "$notes" "$assets"/*
+
   gh release delete nightly --repo "$GITHUB_REPOSITORY" --yes 2> /dev/null || true
   gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/nightly" 2> /dev/null || true
-  gh release create nightly --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-    --title "Nightly $display" --notes-file "$notes" "$assets"/*
+  gh release edit "$draft_tag" --repo "$GITHUB_REPOSITORY" --tag nightly --target "$GITHUB_SHA" \
+    --draft=false
 }
 
 draft() {  # assets notes
