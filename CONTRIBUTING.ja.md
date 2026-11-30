@@ -27,7 +27,7 @@ Issue，プルリクエスト，Discussions は，英語か日本語で書いて
 - 何をしたか，どうなると思ったか，実際にはどうなったか
 - 関係するプロジェクト，バンク，楽器のファイル（共有できる場合）
 
-悪用できるおそれのある不具合（プラグインがクラッシュしたり，読んではいけないメモリを読んだりするファイルなど）は，公開の Issue ではなく，Yuma Kakei にメール（yumasansansan@gmail.com）で報告してください．必要であれば，OpenPGP 鍵（フィンガープリント `6BA5 7BD3 DF9F A0AC 0975 B1FB A87C 68D2 712A E478`）で暗号化してください．鍵は，https://yumakakei.jp/.well-known/pgp-key.txt，keys.openpgp.org，keyserver.ubuntu.com から入手できます．
+悪用できるおそれのある不具合（プラグインがクラッシュしたり，読んではいけないメモリを読んだりするファイルなど）は，公開の Issue ではなく，Yuma Kakei にメール（yumasansansan@gmail.com）で報告してください．必要であれば，OpenPGP 鍵（フィンガープリント `6BA5 7BD3 DF9F A0AC 0975 B1FB A87C 68D2 712A E478`）で暗号化してください．鍵は，[yumakakei.jp](https://yumakakei.jp/.well-known/pgp-key.txt)，[keys.openpgp.org](https://keys.openpgp.org/search?q=6BA57BD3DF9FA0AC0975B1FBA87C68D2712AE478)，[keyserver.ubuntu.com](https://keyserver.ubuntu.com/pks/lookup?search=0x6BA57BD3DF9FA0AC0975B1FBA87C68D2712AE478&fingerprint=on&op=index) から入手できます．
 
 ## プルリクエスト
 

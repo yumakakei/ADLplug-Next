@@ -56,7 +56,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 コミュニティのメンバー同士が協力しようと最善を尽くしても、意見の対立や行き違いが生じることがあります。すべての対立が本行動規範の違反になるわけではありません。本行動規範は、対立を避け、問題の深刻化を防ぐ助けとなる望ましい行動や規範を再確認するものです。
 
-問題が発生した場合は、速やかに報告することが重要です。本行動規範に反する可能性のある行為については、メンテナーの Yuma Kakei（GitHub では yumakakei）に、メール（yumasansansan@gmail.com）で報告してください。報告の内容をほかの人に読まれないようにするには、Yuma Kakei の OpenPGP 鍵（フィンガープリント 6BA5 7BD3 DF9F A0AC 0975 B1FB A87C 68D2 712A E478）で暗号化してください。鍵は、https://yumakakei.jp/.well-known/pgp-key.txt、keys.openpgp.org、keyserver.ubuntu.com から入手できます。
+問題が発生した場合は、速やかに報告することが重要です。本行動規範に反する可能性のある行為については、メンテナーの Yuma Kakei（GitHub では yumakakei）に、メール（yumasansansan@gmail.com）で報告してください。報告の内容をほかの人に読まれないようにするには、Yuma Kakei の OpenPGP 鍵（フィンガープリント 6BA5 7BD3 DF9F A0AC 0975 B1FB A87C 68D2 712A E478）で暗号化してください。鍵は、[yumakakei.jp](https://yumakakei.jp/.well-known/pgp-key.txt)、[keys.openpgp.org](https://keys.openpgp.org/search?q=6BA57BD3DF9FA0AC0975B1FBA87C68D2712AE478)、[keyserver.ubuntu.com](https://keyserver.ubuntu.com/pks/lookup?search=0x6BA57BD3DF9FA0AC0975B1FBA87C68D2712AE478&fingerprint=on&op=index) から入手できます。
 
 コミュニティモデレーターは、違反の報告に真摯に対応し、可能な限り迅速に対応するように努めます。本行動規範の違反の報告は、メッセージ、ログ、録音・録画の確認や、目撃者、その他参加者への聞き取りを通じて事実確認を行います。コミュニティモデレーターは、安全と秘密保持を最優先のうえで、調査と運営上の措置について、できる限り透明性を確保して対応します。そのため、対応については関係者間で非公開に行われますが、関係者間で合意された解決の一環として、コミュニティ全体に説明する場合もあります。
 

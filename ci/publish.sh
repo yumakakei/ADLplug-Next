@@ -197,7 +197,7 @@ EOF
     echo "- \`sha256sum -c --ignore-missing SHA256SUMS\` checks the files you downloaded against SHA256SUMS."
     echo "- \`gh attestation verify <file> --repo $GITHUB_REPOSITORY\` checks that the file was built by the CI of this repository; the attestation names the commit and the run."
     if [ -n "$release_notes" ]; then
-      echo "- \`SHA256SUMS.sig\` is SHA256SUMS signed by Yuma Kakei with the OpenPGP key \`6BA5 7BD3 DF9F A0AC 0975 B1FB A87C 68D2 712A E478\`, from https://yumakakei.jp/.well-known/pgp-key.txt, keys.openpgp.org or keyserver.ubuntu.com. With the key imported, \`gpg --verify SHA256SUMS.sig SHA256SUMS\` checks it."
+      echo "- \`SHA256SUMS.sig\` is SHA256SUMS signed by Yuma Kakei with the OpenPGP key \`6BA5 7BD3 DF9F A0AC 0975 B1FB A87C 68D2 712A E478\`, from [yumakakei.jp](https://yumakakei.jp/.well-known/pgp-key.txt), [keys.openpgp.org](https://keys.openpgp.org/search?q=6BA57BD3DF9FA0AC0975B1FBA87C68D2712AE478) or [keyserver.ubuntu.com](https://keyserver.ubuntu.com/pks/lookup?search=0x6BA57BD3DF9FA0AC0975B1FBA87C68D2712AE478&fingerprint=on&op=index). With the key imported, \`gpg --verify SHA256SUMS.sig SHA256SUMS\` checks it."
     fi
     echo
     cat << 'EOF'
