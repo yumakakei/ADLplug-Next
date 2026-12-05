@@ -160,10 +160,13 @@ setup=$out/windows-x86_64-setup.exe
 ls -l "$setup"
 sha256sum "$setup"
 
-# The test.
+# The test. The runtime of Git for Windows gives this shell a few Windows
+# variables under names in capitals, PROGRAMFILES and COMMONPROGRAMFILES among
+# them, and the rest as Windows spells them, ProgramData too: cygpath names the
+# Start menu of all users instead.
 program_files=$(cygpath --unix "$PROGRAMFILES")
 common_files=$(cygpath --unix "$COMMONPROGRAMFILES")
-start_menu="$(cygpath --unix "$PROGRAMDATA")/Microsoft/Windows/Start Menu/Programs/Yuma Kakei"
+start_menu="$(cygpath --unix --allusers --smprograms)/Yuma Kakei"
 user_vst3="$(cygpath --unix "$LOCALAPPDATA")/Programs/Common/VST3"
 user_lv2="$(cygpath --unix "$APPDATA")/LV2"
 uninstall_key='HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall'
