@@ -1,0 +1,26 @@
+/*
+SPDX-FileCopyrightText: 2026 Yuma Kakei <yumasansansan@gmail.com>
+SPDX-License-Identifier: GPL-3.0-or-later
+
+This file is part of ADLplug-Next. The SPDX lines name its copyright holder and
+its license, in the machine-readable form of the REUSE specification: the GNU
+General Public License, version 3 or any later version
+(LICENSES/GPL-3.0-or-later.txt).
+
+The Japanese of the titles and descriptions of the installer for macOS
+(installer/macos/distribution.xml), whose English is the key of each. The
+titles that read the same in Japanese, the names of the plugins and of the
+formats, are not here.
+*/
+
+"ADLplug-Next and OPNplug-Next" = "ADLplug-Next と OPNplug-Next";
+"FM synthesizer plugins that recreate the Yamaha OPL3 (YMF262)." = "ヤマハの OPL3（YMF262）を再現する FM シンセサイザプラグインです．";
+"FM synthesizer plugins that recreate the Yamaha OPN2 (YM2612) and OPNA (YM2608)." = "ヤマハの OPN2（YM2612）と OPNA（YM2608）を再現する FM シンセサイザプラグインです．";
+"Into /Library/Audio/Plug-Ins/VST3." = "/Library/Audio/Plug-Ins/VST3 に入れます．";
+"Into /Library/Audio/Plug-Ins/Components." = "/Library/Audio/Plug-Ins/Components に入れます．";
+"Into /Library/Audio/Plug-Ins/LV2." = "/Library/Audio/Plug-Ins/LV2 に入れます．";
+"Into /Library/Application Support/Avid/Audio/Plug-Ins. It has no PACE signature, so only Pro Tools Developer loads it." = "/Library/Application Support/Avid/Audio/Plug-Ins に入れます．PACE の署名がないため，Pro Tools Developer でしか読み込めません．";
+"Standalone program" = "スタンドアロンのプログラム";
+"Into /Applications." = "「アプリケーション」のフォルダ（/Applications）に入れます．";
+"Licenses and the terms of the banks" = "ライセンスと音色バンクの利用条件";
+"Into /Library/Application Support/yumakakei/ADLplug-Next." = "/Library/Application Support/yumakakei/ADLplug-Next に入れます．";

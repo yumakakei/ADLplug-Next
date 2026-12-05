@@ -24,8 +24,8 @@
 # assemble first checks that <artifacts> has every pack and package the release
 # is made of, for both chips: the archives of Windows and Linux for AVX2 and for
 # AVX-512, that of macOS, and the deb and rpm packages for AVX2 and for AVX-512;
-# and the installer for Windows, which holds both chips for both instruction
-# sets (ci/installer-windows.sh).
+# and the installers, for Windows, which holds both chips for both instruction
+# sets (ci/installer-windows.sh), and for macOS (ci/installer-macos.sh).
 # A job that makes some fails when it has none to keep, except the jobs of
 # AVX-512, which end without any when none of their tries found a runner with
 # AVX-512 (.github/workflows/ci.yml); and a release without them would say
@@ -36,14 +36,16 @@
 # merges the packs of both chips that ci/package.sh made into one archive for
 # each system and instruction set, ADLplug-Next-<version>-<system>.zip or
 # .tar.xz, where <version> is the version to show with dashes for its + and the
-# dot before git. With the installer for Windows, named the same way
-# (ADLplug-Next-<version>-windows-x86_64-setup.exe), the deb and rpm packages
-# of ci/package.sh and ci/package-rpm.sh, and an archive of the sources with
-# the submodules, ADLplug-Next-<version>-source.tar.xz (ci/source-archive.sh),
-# the archives go into <assets>, which SHA256SUMS lists. The notes, written to <notes>, give for
-# the Nightly the version, the commit and the commits since the tag nightly, and
-# for a release the notes of docs/release-notes/<version>.md (but for the
-# comment at their top, which names their license), the version and the commit;
+# dot before git. With the installers, named the same way
+# (ADLplug-Next-<version>-windows-x86_64-setup.exe and
+# ADLplug-Next-<version>-macos-arm64.pkg), the deb and rpm packages of
+# ci/package.sh and ci/package-rpm.sh, and an archive of the sources with the
+# submodules, ADLplug-Next-<version>-source.tar.xz (ci/source-archive.sh), the
+# archives go into <assets>, which SHA256SUMS lists. The notes, written to
+# <notes>, give for the Nightly the version, the commit and the commits since
+# the tag nightly, and for a release the notes of
+# docs/release-notes/<version>.md (but for the comment at their top, which
+# names their license), the version and the commit;
 # then, for both, the files, how to check them (SHA256SUMS, the attestations
 # that the publish and release jobs make, and for a release SHA256SUMS.sig, which
 # the maintainer signs and adds by hand before publishing the draft), the
@@ -88,9 +90,12 @@ assemble() {  # artifacts assets notes
       fi
     done
   done
-  if ! compgen -G "$artifacts/*/windows-x86_64-setup.exe" > /dev/null; then
-    missing+=(windows-x86_64-setup.exe)
-  fi
+  local installer
+  for installer in windows-x86_64-setup.exe macos-arm64.pkg; do
+    if ! compgen -G "$artifacts/*/$installer" > /dev/null; then
+      missing+=("$installer")
+    fi
+  done
   for package in adlplug-next opnplug-next; do
     for pattern in "${package}_*_amd64v3.deb" "${package}_*_amd64v4.deb" \
                    "$package-*.x86_64_v3.rpm" "$package-*.x86_64_v4.rpm"; do
@@ -153,8 +158,9 @@ assemble() {  # artifacts assets notes
     esac
   done
 
-  local setups=("$artifacts"/*/windows-x86_64-setup.exe)
-  cp "${setups[0]}" "$assets/ADLplug-Next-$file_version-windows-x86_64-setup.exe"
+  for installer in "$artifacts"/*/windows-x86_64-setup.exe "$artifacts"/*/macos-arm64.pkg; do
+    cp "$installer" "$assets/ADLplug-Next-$file_version-$(basename "$installer")"
+  done
   local package
   for package in "$artifacts"/*/*.deb "$artifacts"/*/*.rpm; do
     cp "$package" "$assets/"
@@ -197,6 +203,7 @@ assemble() {  # artifacts assets notes
 - `*-windows-x86_64-setup.exe`: the installer for Windows 11 or later, of VST3, LV2, AAX and standalone; it installs the builds for AVX-512 or for AVX2 as the processor has, and the Visual C++ Redistributable.
 - `*-windows-x86_64-avx2.zip`: VST3, LV2, AAX and standalone, for Windows 11 or later.
 - `*-linux-x86_64-avx2.tar.xz`: VST3, LV2 and standalone, for Linux.
+- `*-macos-arm64.pkg`: the installer for macOS 26 or later on Apple Silicon (M1 and later), of VST3, AU, LV2, AAX and standalone, for every user of the Mac.
 - `*-macos-arm64.zip`: VST3, AU, LV2, AAX and standalone, for macOS 26 or later on Apple Silicon (M1 and later).
 - `adlplug-next_*_amd64v3.deb`, `opnplug-next_*_amd64v3.deb`: packages for Ubuntu 26.04 or later.
 - `adlplug-next-*.x86_64_v3.rpm`, `opnplug-next-*.x86_64_v3.rpm`: packages for RHEL and AlmaLinux 10 or later and openSUSE.
@@ -220,9 +227,9 @@ EOF
 
 - Every x86-64 build needs a processor with AVX2 (x86-64-v3): Intel Haswell, AMD Zen or later. The AVX-512 builds (`x86_64-avx512`, `amd64v4`, `x86_64_v4`) need AVX-512 as well (x86-64-v4: AVX-512 F, BW, CD, DQ and VL), which Intel's Core processors of Ice Lake, Tiger Lake and Rocket Lake have, as do most of Intel's server processors since Skylake-SP and AMD's since Zen 4; Intel's Core processors from Alder Lake to Arrow Lake do not. A host that loads a build on a processor without what it needs crashes, even while it scans for plugins.
 - Windows needs the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) (x64). The installer carries the latest at the time it was built, and installs it unless the system has that version or a newer one; with the zip archives, install it yourself.
-- The installer for Windows deletes, before it installs a plugin, what is in its place, and the copies of it in `%LOCALAPPDATA%\Programs\Common\VST3` and `%APPDATA%\LV2`, which a host would find as well.
+- The installers delete, before they install a plugin or a program, what is in its place, and the copies of it in the user's own places, which a host would find as well: `%LOCALAPPDATA%\Programs\Common\VST3` and `%APPDATA%\LV2` on Windows, `~/Library/Audio/Plug-Ins` and `~/Applications` on macOS.
 - On Linux, the user interface runs on X11: Xwayland in a Wayland session.
-- The macOS files are not notarized. Remove the quarantine before use, for example `xattr -dr com.apple.quarantine ADLplug-Next.vst3`.
+- The macOS files are not notarized. macOS refuses to open the installer at first: then choose Open Anyway in System Settings, Privacy & Security, and what it installs needs nothing more. From the zip archive, remove the quarantine before use, for example `xattr -dr com.apple.quarantine ADLplug-Next.vst3`.
 - The AAX plugins have no PACE signature, so only Pro Tools Developer loads them.
 - The deb packages are for Ubuntu. Debian's dpkg does not know `Architecture-Variant`, so it would install the `amd64v3` and `amd64v4` packages on any processor.
 - LV2 has no major version, so an LV2 host takes a bundle of the builds numbered 1.99.N, as those before 2.1.0 were, for a newer version than any 2.x: remove any 1.99.N bundle of ADLplug-Next or OPNplug-Next that you installed by hand.

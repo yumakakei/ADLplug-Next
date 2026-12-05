@@ -52,11 +52,13 @@
 #  - the installer for Windows is made from the packs of both plugins for AVX2
 #    and for AVX-512, one installer that installs the builds the processor
 #    runs, and is tested by installing, installing again and uninstalling on
-#    the runner (ci/installer-windows.sh);
+#    the runner (ci/installer-windows.sh); the installer for macOS, a package
+#    of both plugins for Installer, is made and tested by installing it twice
+#    (ci/installer-macos.sh);
 #  - for main, when every job of the run has passed, and the daily fuzzing
 #    passed its last run, the publish job checks that every archive, installer
 #    and package is there and replaces the pre-release "Nightly" with the
-#    archive of each system, the installer, the packages, an archive of the
+#    archive of each system, the installers, the packages, an archive of the
 #    sources with the submodules (ci/source-archive.sh) and SHA256SUMS, and
 #    moves the tag nightly to the commit (ci/publish.sh);
 #  - for a tag, when every job of the run has passed, the release job checks
@@ -753,9 +755,47 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  # The installer for macOS (installer/macos), made and tested from the packs
+  # of the build job with Apple's pkgbuild and productbuild, which macOS has.
+  installer-macos:
+    name: macOS installer
+    needs: [build]
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: macos-26
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+
+    steps:
+      - name: Check out
+        run: |
+          git config --global core.autocrlf false
+          git -c init.defaultBranch=main init --quiet
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --no-tags --quiet origin "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+          git log -1 --format='%H %s'
+
+      - name: Download the packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --dir artifacts --pattern 'package-macos-*'
+
+      - name: Make and test the installer
+        run: bash ci/installer-macos.sh artifacts package
+
+      - name: Keep the installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-installer-macos
+          path: package/
+          if-no-files-found: error
+          retention-days: 1
+
   publish:
     name: Nightly release
-    needs: [build, reuse, fallback, rpm, avx512-windows, avx512-ubuntu, avx512-rpm, installer-windows, sanitize, msan, tidy]
+    needs: [build, reuse, fallback, rpm, avx512-windows, avx512-ubuntu, avx512-rpm, installer-windows, installer-macos, sanitize, msan, tidy]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-26.04
     timeout-minutes: 30
@@ -809,7 +849,7 @@ jobs:
   # checks both before it makes anything.
   release:
     name: Release draft
-    needs: [build, reuse, fallback, rpm, avx512-windows, avx512-ubuntu, avx512-rpm, installer-windows, sanitize, msan, tidy]
+    needs: [build, reuse, fallback, rpm, avx512-windows, avx512-ubuntu, avx512-rpm, installer-windows, installer-macos, sanitize, msan, tidy]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-26.04
     timeout-minutes: 30

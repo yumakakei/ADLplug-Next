@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!--
+SPDX-FileCopyrightText: 2026 Yuma Kakei <yumasansansan@gmail.com>
+SPDX-License-Identifier: GPL-3.0-or-later
+
+This file is part of ADLplug-Next. The SPDX lines name its copyright holder and
+its license, in the machine-readable form of the REUSE specification: the GNU
+General Public License, version 3 or any later version
+(LICENSES/GPL-3.0-or-later.txt).
+
+The first page of the installer for macOS (installer/macos/distribution.xml),
+in English; ci/installer-macos.sh writes the version to show in place of
+@DISPLAY@.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+body { font: -apple-system-body; }
+</style>
+</head>
+<body>
+<p>This installs ADLplug-Next and OPNplug-Next @DISPLAY@, FM synthesizer plugins that recreate the Yamaha OPL3 and OPN2 sound chips, for every user of this Mac: the VST3, Audio Unit, LV2 and AAX plugins, and the standalone programs. Customize chooses among them.</p>
+<p>Before it installs a plugin or a program, the installer deletes what is in its place, and the copy of it in the Library or Applications folder of your own user, where it may have been put by hand: a host would find that one as well.</p>
+<p>The licenses and the terms of the instrument banks go into /Library/Application Support/yumakakei/ADLplug-Next. The user's guide is at <a href="https://github.com/yumakakei/ADLplug-Next/blob/main/docs/manual/en/manual.md">github.com/yumakakei/ADLplug-Next</a>.</p>
+</body>
+</html>

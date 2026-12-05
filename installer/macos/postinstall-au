@@ -1,0 +1,15 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Yuma Kakei <yumasansansan@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# This file is part of ADLplug-Next. The SPDX lines name its copyright holder
+# and its license, in the machine-readable form of the REUSE specification: the
+# GNU General Public License, version 3 or any later version
+# (LICENSES/GPL-3.0-or-later.txt).
+#
+# What Installer runs after it installs one of the Audio Units of ADLplug-Next
+# and OPNplug-Next (ci/installer-macos.sh): it stops the system's registrar of
+# Audio Units, which the system starts again when a host asks for it, so that
+# it reads the new Audio Unit rather than what it knew of the one before.
+killall -9 AudioComponentRegistrar 2> /dev/null || true
+exit 0

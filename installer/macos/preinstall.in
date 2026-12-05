@@ -1,0 +1,45 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Yuma Kakei <yumasansansan@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# This file is part of ADLplug-Next. The SPDX lines name its copyright holder
+# and its license, in the machine-readable form of the REUSE specification: the
+# GNU General Public License, version 3 or any later version
+# (LICENSES/GPL-3.0-or-later.txt).
+#
+# What Installer runs, as root, before it installs one component of the
+# installer of ADLplug-Next and OPNplug-Next for macOS. ci/installer-macos.sh
+# writes one for each component, with the item it installs, the place it
+# installs it in and the place of the same kind in a user's home, or nothing
+# where there is none, in place of @ITEM@, @LOCATION@ and @USER_PLACE@.
+#
+# It deletes what is in the item's place, so that nothing is left of a copy put
+# there by hand or of an earlier version, and the copy of it in the home of the
+# user at the console, or of the user who ran Installer with sudo, which a host
+# would find as well.
+set -u
+
+item='@ITEM@'
+location='@LOCATION@'
+user_place='@USER_PLACE@'
+
+if [ -z "$item" ] || [ -z "$location" ]; then
+  echo "error: this script names no item or no place" >&2
+  exit 1
+fi
+
+rm -rf "${location:?}/${item:?}"
+
+if [ -n "$user_place" ]; then
+  user=$(stat -f %Su /dev/console 2> /dev/null || true)
+  case $user in
+    '' | root | loginwindow) user=${SUDO_USER:-} ;;
+  esac
+  if [ -n "$user" ]; then
+    home=$(dscl . -read "/Users/$user" NFSHomeDirectory 2> /dev/null | sed -n 's/^NFSHomeDirectory: //p')
+    if [ -n "$home" ] && [ -d "$home" ]; then
+      rm -rf "${home:?}/${user_place:?}/${item:?}"
+    fi
+  fi
+fi
+exit 0

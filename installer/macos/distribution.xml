@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: 2026 Yuma Kakei <yumasansansan@gmail.com>
+SPDX-License-Identifier: GPL-3.0-or-later
+
+This file is part of ADLplug-Next. The SPDX lines name its copyright holder and
+its license, in the machine-readable form of the REUSE specification: the GNU
+General Public License, version 3 or any later version
+(LICENSES/GPL-3.0-or-later.txt).
+
+The distribution of the installer of ADLplug-Next and OPNplug-Next for macOS,
+which productbuild puts together with the component packages that pkgbuild
+makes, one for each plugin and format, and one of the licenses and the terms of
+the banks (ci/installer-macos.sh, which writes the version in place of
+@VERSION@). Each plugin and format is a choice, under its plugin; the licenses
+and the terms are always installed. Everything goes where it goes for every user
+of the Mac, so that the installation needs an administrator, and the package
+runs on Apple silicon with macOS 26 or later, as the builds do. Titles and
+descriptions are written in English, and serve as the keys of
+resources/ja.lproj/Localizable.strings, which gives them in Japanese: where
+Installer finds no Japanese, the English shows.
+-->
+<installer-gui-script minSpecVersion="2">
+    <title>ADLplug-Next and OPNplug-Next</title>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <options customize="allow" require-scripts="false" hostArchitectures="arm64"/>
+    <domains enable_localSystem="true" enable_currentUserHome="false" enable_anywhere="false"/>
+    <allowed-os-versions>
+        <os-version min="26.0"/>
+    </allowed-os-versions>
+    <choices-outline>
+        <line choice="adl">
+            <line choice="adl.vst3"/>
+            <line choice="adl.au"/>
+            <line choice="adl.lv2"/>
+            <line choice="adl.aax"/>
+            <line choice="adl.standalone"/>
+        </line>
+        <line choice="opn">
+            <line choice="opn.vst3"/>
+            <line choice="opn.au"/>
+            <line choice="opn.lv2"/>
+            <line choice="opn.aax"/>
+            <line choice="opn.standalone"/>
+        </line>
+        <line choice="documents"/>
+    </choices-outline>
+    <choice id="adl" title="ADLplug-Next" description="FM synthesizer plugins that recreate the Yamaha OPL3 (YMF262)."/>
+    <choice id="adl.vst3" title="VST3" description="Into /Library/Audio/Plug-Ins/VST3.">
+        <pkg-ref id="io.github.yumakakei.ADLplug-Next.vst3"/>
+    </choice>
+    <choice id="adl.au" title="Audio Unit" description="Into /Library/Audio/Plug-Ins/Components.">
+        <pkg-ref id="io.github.yumakakei.ADLplug-Next.component"/>
+    </choice>
+    <choice id="adl.lv2" title="LV2" description="Into /Library/Audio/Plug-Ins/LV2.">
+        <pkg-ref id="io.github.yumakakei.ADLplug-Next.lv2"/>
+    </choice>
+    <choice id="adl.aax" title="AAX" description="Into /Library/Application Support/Avid/Audio/Plug-Ins. It has no PACE signature, so only Pro Tools Developer loads it.">
+        <pkg-ref id="io.github.yumakakei.ADLplug-Next.aaxplugin"/>
+    </choice>
+    <choice id="adl.standalone" title="Standalone program" description="Into /Applications.">
+        <pkg-ref id="io.github.yumakakei.ADLplug-Next.app"/>
+    </choice>
+    <choice id="opn" title="OPNplug-Next" description="FM synthesizer plugins that recreate the Yamaha OPN2 (YM2612) and OPNA (YM2608)."/>
+    <choice id="opn.vst3" title="VST3" description="Into /Library/Audio/Plug-Ins/VST3.">
+        <pkg-ref id="io.github.yumakakei.OPNplug-Next.vst3"/>
+    </choice>
+    <choice id="opn.au" title="Audio Unit" description="Into /Library/Audio/Plug-Ins/Components.">
+        <pkg-ref id="io.github.yumakakei.OPNplug-Next.component"/>
+    </choice>
+    <choice id="opn.lv2" title="LV2" description="Into /Library/Audio/Plug-Ins/LV2.">
+        <pkg-ref id="io.github.yumakakei.OPNplug-Next.lv2"/>
+    </choice>
+    <choice id="opn.aax" title="AAX" description="Into /Library/Application Support/Avid/Audio/Plug-Ins. It has no PACE signature, so only Pro Tools Developer loads it.">
+        <pkg-ref id="io.github.yumakakei.OPNplug-Next.aaxplugin"/>
+    </choice>
+    <choice id="opn.standalone" title="Standalone program" description="Into /Applications.">
+        <pkg-ref id="io.github.yumakakei.OPNplug-Next.app"/>
+    </choice>
+    <choice id="documents" title="Licenses and the terms of the banks" description="Into /Library/Application Support/yumakakei/ADLplug-Next." visible="false" enabled="false" selected="true">
+        <pkg-ref id="io.github.yumakakei.ADLplug-Next.documents"/>
+    </choice>
+    <pkg-ref id="io.github.yumakakei.ADLplug-Next.vst3" version="@VERSION@">ADLplug-Next.vst3.pkg</pkg-ref>
+    <pkg-ref id="io.github.yumakakei.ADLplug-Next.component" version="@VERSION@">ADLplug-Next.component.pkg</pkg-ref>
+    <pkg-ref id="io.github.yumakakei.ADLplug-Next.lv2" version="@VERSION@">ADLplug-Next.lv2.pkg</pkg-ref>
+    <pkg-ref id="io.github.yumakakei.ADLplug-Next.aaxplugin" version="@VERSION@">ADLplug-Next.aaxplugin.pkg</pkg-ref>
+    <pkg-ref id="io.github.yumakakei.ADLplug-Next.app" version="@VERSION@">ADLplug-Next.app.pkg</pkg-ref>
+    <pkg-ref id="io.github.yumakakei.OPNplug-Next.vst3" version="@VERSION@">OPNplug-Next.vst3.pkg</pkg-ref>
+    <pkg-ref id="io.github.yumakakei.OPNplug-Next.component" version="@VERSION@">OPNplug-Next.component.pkg</pkg-ref>
+    <pkg-ref id="io.github.yumakakei.OPNplug-Next.lv2" version="@VERSION@">OPNplug-Next.lv2.pkg</pkg-ref>
+    <pkg-ref id="io.github.yumakakei.OPNplug-Next.aaxplugin" version="@VERSION@">OPNplug-Next.aaxplugin.pkg</pkg-ref>
+    <pkg-ref id="io.github.yumakakei.OPNplug-Next.app" version="@VERSION@">OPNplug-Next.app.pkg</pkg-ref>
+    <pkg-ref id="io.github.yumakakei.ADLplug-Next.documents" version="@VERSION@">ADLplug-Next.documents.pkg</pkg-ref>
+</installer-gui-script>
