@@ -49,12 +49,16 @@
 #    jobs, each on the first of the runners it tries that has AVX-512;
 #  - builds without the emulator cores that can be left out check that other
 #    cores play in their place (the render.fallback tests);
+#  - the installer for Windows is made from the packs of both plugins for AVX2
+#    and for AVX-512, one installer that installs the builds the processor
+#    runs, and is tested by installing, installing again and uninstalling on
+#    the runner (ci/installer-windows.sh);
 #  - for main, when every job of the run has passed, and the daily fuzzing
-#    passed its last run, the publish job checks that every archive and package
-#    is there and replaces the pre-release "Nightly" with the archive of each
-#    system, the packages, an archive of the sources with the submodules
-#    (ci/source-archive.sh) and SHA256SUMS, and moves the tag nightly to the
-#    commit (ci/publish.sh);
+#    passed its last run, the publish job checks that every archive, installer
+#    and package is there and replaces the pre-release "Nightly" with the
+#    archive of each system, the installer, the packages, an archive of the
+#    sources with the submodules (ci/source-archive.sh) and SHA256SUMS, and
+#    moves the tag nightly to the commit (ci/publish.sh);
 #  - for a tag, when every job of the run has passed, the release job checks
 #    that the tag names the version of its commit, which a release branch holds
 #    in cmake/Version.cmake, and makes a draft of the release from the same
@@ -704,9 +708,54 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  # The installer for Windows (installer/windows/ADLplug-Next.iss), made and
+  # tested from the packs of the build job and of the AVX-512 job. The checkout
+  # needs no submodules, and ci/setup.sh brings the Clang and LLD that build
+  # the installer's cpu-level.exe.
+  installer-windows:
+    name: Windows installer
+    needs: [build, avx512-windows]
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+
+    steps:
+      - name: Check out
+        run: |
+          git config --global core.autocrlf false
+          git -c init.defaultBranch=main init --quiet
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --no-tags --quiet origin "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+          git log -1 --format='%H %s'
+
+      - name: Set up the toolchain
+        run: bash ci/setup.sh
+
+      - name: Download the packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --dir artifacts \
+            --pattern 'package-windows-*' --pattern 'package-avx512-windows'
+
+      - name: Make and test the installer
+        run: bash ci/installer-windows.sh artifacts package
+
+      - name: Keep the installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-installer-windows
+          path: package/
+          if-no-files-found: error
+          retention-days: 1
+
   publish:
     name: Nightly release
-    needs: [build, reuse, fallback, rpm, avx512-windows, avx512-ubuntu, avx512-rpm, sanitize, msan, tidy]
+    needs: [build, reuse, fallback, rpm, avx512-windows, avx512-ubuntu, avx512-rpm, installer-windows, sanitize, msan, tidy]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-26.04
     timeout-minutes: 30
@@ -760,7 +809,7 @@ jobs:
   # checks both before it makes anything.
   release:
     name: Release draft
-    needs: [build, reuse, fallback, rpm, avx512-windows, avx512-ubuntu, avx512-rpm, sanitize, msan, tidy]
+    needs: [build, reuse, fallback, rpm, avx512-windows, avx512-ubuntu, avx512-rpm, installer-windows, sanitize, msan, tidy]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-26.04
     timeout-minutes: 30
