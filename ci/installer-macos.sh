@@ -34,12 +34,13 @@
 # after an Audio Unit, its postinstall script (installer/macos/postinstall-au)
 # has the system read the Audio Units again.
 #
-# Then it tests the package on this runner, with sudo: Installer lists the
-# choices of every plugin and format; an installation of everything installs each plugin and program the
-# same as its pack, and the licenses and the terms, deletes the copies put
-# beforehand into the runner's user's home and what was left over in a plugin's
-# own place, and leaves a receipt of each component; and installing again does
-# the same.
+# Then it tests the package on this runner, with sudo: none of its eleven
+# components has a bundle that Installer would relocate or check the version
+# of; Installer lists the choices of every plugin and format; an installation
+# of everything installs each plugin and program the same as its pack, and the
+# licenses and the terms, deletes the copies put beforehand into the runner's
+# user's home and what was left over in a plugin's own place, and leaves a
+# receipt of each component; and installing again does the same.
 set -euo pipefail
 
 artifacts=$1
@@ -65,7 +66,7 @@ done
 { read -r version; read -r display; } < "$stage/version.txt"
 echo "Version $display"
 
-# One component package: <id> is io.github.yumakakei.<id>, and its file <id>.pkg.
+# One component package, io.github.yumakakei.<id>, in the file <id>.pkg.
 component() {  # id root item location user_place
   local id=$1 root=$2 item=$3 location=$4 user_place=$5
   local scripts=$work/scripts/$id plist=$work/$id.plist
@@ -80,10 +81,13 @@ component() {  # id root item location user_place
       ;;
   esac
   pkgbuild --analyze --root "$root" "$plist"
+  # On macOS 26, pkgbuild has written the entry of a bundle without
+  # BundleIsRelocatable, which PlistBuddy's Set fails on: plutil -replace adds a
+  # key that is not there.
   local i=0
   while /usr/libexec/PlistBuddy -c "Print :$i" "$plist" > /dev/null 2>&1; do
-    /usr/libexec/PlistBuddy -c "Set :$i:BundleIsRelocatable false" \
-      -c "Set :$i:BundleIsVersionChecked false" "$plist"
+    plutil -replace "$i.BundleIsRelocatable" -bool NO "$plist"
+    plutil -replace "$i.BundleIsVersionChecked" -bool NO "$plist"
     i=$((i + 1))
   done
   pkgbuild --root "$root" --install-location "$location" --component-plist "$plist" \
@@ -131,7 +135,30 @@ productbuild --distribution "$work/distribution.xml" --resources "$work/resource
 ls -l "$pkg"
 shasum -a 256 "$pkg"
 
-# The test.
+# The test. Each component's PackageInfo lists the bundles that Installer would
+# relocate under relocate, and those whose version it would check under
+# bundle-version: neither may list any.
+expanded=$work/expanded
+pkgutil --expand "$pkg" "$expanded"
+parts=0
+for info in "$expanded"/*.pkg/PackageInfo; do
+  bundles=$(xmllint --xpath 'count(/pkg-info/bundle)' "$info")
+  relocated=$(xmllint --xpath 'count(/pkg-info/relocate/bundle)' "$info")
+  checked=$(xmllint --xpath 'count(/pkg-info/bundle-version/bundle)' "$info")
+  part=${info%/PackageInfo}
+  part=${part##*/}
+  echo "$part: $bundles bundles, $relocated relocatable, $checked version checked"
+  if [ "$relocated" != 0 ] || [ "$checked" != 0 ]; then
+    echo "error: $part has a bundle that is relocatable or version checked" >&2
+    exit 1
+  fi
+  parts=$((parts + 1))
+done
+if [ "$parts" -ne 11 ]; then
+  echo "error: the package has $parts components, not 11" >&2
+  exit 1
+fi
+
 choices=$(sudo installer -pkg "$pkg" -target / -showChoicesXML)
 for choice in adl.vst3 adl.au adl.lv2 adl.aax adl.standalone \
               opn.vst3 opn.au opn.lv2 opn.aax opn.standalone; do
