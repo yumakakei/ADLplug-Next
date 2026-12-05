@@ -46,9 +46,9 @@ The plugins come as VST3, LV2, AU (macOS only), AAX and a standalone program.
 
 ## Installing
 
-The builds are on the [Releases](https://github.com/yumakakei/ADLplug-Next/releases) page: archives for Windows, macOS and Linux, and packages for Ubuntu and for RHEL, AlmaLinux and openSUSE. Which build suits your computer, and where each plugin goes, is in [Installing](https://github.com/yumakakei/ADLplug-Next#installing) in the README.
+The builds are on the [Releases](https://github.com/yumakakei/ADLplug-Next/releases) page: installers for Windows and macOS, archives for Windows, macOS and Linux, and packages for Ubuntu and for RHEL, AlmaLinux and openSUSE. The installers put the plugins where hosts look for them, for every user of the computer, and delete the copies of them put in place by hand; the one for Windows also chooses between the builds for AVX-512 and for AVX2 by itself. Which archive or package suits your computer, and where each plugin goes, is in [Installing](https://github.com/yumakakei/ADLplug-Next#installing) in the README.
 
-To remove the plugins, delete the folders you copied (such as `ADLplug-Next.vst3`), or remove the packages: `sudo apt remove adlplug-next opnplug-next` on Ubuntu, or `sudo dnf remove` or `sudo zypper remove` with the same names. The settings file stays behind (see [What is saved, and where](#what-is-saved-and-where)).
+To remove what an installer installed, on Windows use Installed apps in Settings; on macOS delete the plugins and programs from the places it put them in (`/Library/Audio/Plug-Ins`, `/Library/Application Support/Avid/Audio/Plug-Ins` and `/Applications`), and the folder `/Library/Application Support/yumakakei/ADLplug-Next` with the licenses. Otherwise delete the folders you copied (such as `ADLplug-Next.vst3`), or remove the packages: `sudo apt remove adlplug-next opnplug-next` on Ubuntu, or `sudo dnf remove` or `sudo zypper remove` with the same names. The settings file stays behind (see [What is saved, and where](#what-is-saved-and-where)).
 
 ## Quick start
 

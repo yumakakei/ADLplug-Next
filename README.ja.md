@@ -41,19 +41,19 @@ ADLplug-Next: Yuma Kakei（GitHub アカウント: [yumakakei](https://github.co
 
 リポジトリへの push とプルリクエストは，すべて GitHub Actions（GitHub 上で自動的にビルドやテストを行うしくみ）で，Windows，Linux，macOS のそれぞれで，Debug と Release の両方がビルドされます．x86-64（Intel・AMD の 64 ビット CPU）向けのビルドは AVX2 に対応した CPU 用，macOS 向けのビルドは Apple Silicon（M1 以降）用です．
 
-`main` ブランチへの push では，さらに Release ビルドのパッケージ化，AVX-512 に対応した x86-64 CPU 向けの Release ビルド，rpm パッケージのビルド，一部のエミュレータコア（音源チップを再現するプログラム）を除いたビルドも行います．すべてのジョブが成功すると，[Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly) プレリリース（正式リリース前の最新の開発版）が新しいものに置き換わります．Nightly には，各システム向けのアーカイブと，Ubuntu 向け，RHEL・AlmaLinux・openSUSE 向けのパッケージが含まれます（[インストール方法](#インストール方法) を参照）．
+`main` ブランチへの push では，さらに Release ビルドのパッケージ化，AVX-512 に対応した x86-64 CPU 向けの Release ビルド，Windows 向けと macOS 向けのインストーラーの作成，rpm パッケージのビルド，一部のエミュレータコア（音源チップを再現するプログラム）を除いたビルドも行います．すべてのジョブが成功すると，[Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly) プレリリース（正式リリース前の最新の開発版）が新しいものに置き換わります．Nightly には，インストーラーと，各システム向けのアーカイブと，Ubuntu 向け，RHEL・AlmaLinux・openSUSE 向けのパッケージが含まれます（[インストール方法](#インストール方法) を参照）．
 
 最初の正式リリースは 2.2.0 になる予定で，それまでは 2.1.N というバージョンを付けています．N は，1.99.N という番号を付けていた最後のビルド（1.99.99）から数えた `main` ブランチのコミット数で，255 を超えると 2.3.N，2.5.N…と続きます．プラグインには，`2.1.N+YYYYMMDD.HHMM.git<hash>` のように，コミットの日時（UTC）とハッシュもあわせて表示されます．マイナーバージョン（真ん中の数）が奇数のものは，開発版を表します．最初のリリースを 2.0.0 にしないのは，LV2 のホスト（プラグインを読み込むソフト）が，マイナーバージョンが 0 のプラグインを実験的なものとして扱うためです．
 
 ## インストール方法
 
-[Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly) プレリリースのアーカイブファイル（zip，tar.xz など）には，ADLplug-Next と OPNplug-Next の両方のプラグインが入っています．x86-64 向けのビルドは，どれも AVX2（x86-64-v3）に対応した CPU を必要とします．Intel は Haswell（2013 年）以降，AMD は Zen（2017 年）以降の CPU が対応しており，2026 年の時点で，ここ 10 年ほどの CPU であればおおむね動作します．名前に `avx512`，`amd64v4`，`x86_64_v4` を含むビルドは，さらに AVX-512（x86-64-v4）に対応した CPU 向けで，その 512 ビットの幅をすべて使います．AVX-512 に対応しているのは，Intel の Core プロセッサでは Ice Lake，Tiger Lake，Rocket Lake（2019〜2021 年），Intel のサーバー向けプロセッサでは Skylake-SP（2017 年）以降の多く，AMD では Zen 4（2022 年）以降です．ただし，Intel の Core プロセッサでも，Alder Lake（2021 年）から Arrow Lake までは対応していません．AVX-512 に対応していない CPU をお使いの場合や，対応しているかどうか分からない場合は，名前に `avx2`，`amd64v3`，`x86_64_v3` を含むビルドを使ってください．ビルドが必要とする命令に対応していない CPU では，DAW などのホスト（プラグインを読み込むソフト）が，プラグインをスキャンする時点でクラッシュしてしまいます．
+[Nightly](https://github.com/yumakakei/ADLplug-Next/releases/tag/nightly) プレリリースのインストーラーとアーカイブファイル（zip，tar.xz など）には，どれも ADLplug-Next と OPNplug-Next の両方のプラグインが入っています．x86-64 向けのビルドは，どれも AVX2（x86-64-v3）に対応した CPU を必要とします．Intel は Haswell（2013 年）以降，AMD は Zen（2017 年）以降の CPU が対応しており，2026 年の時点で，ここ 10 年ほどの CPU であればおおむね動作します．名前に `avx512`，`amd64v4`，`x86_64_v4` を含むビルドは，さらに AVX-512（x86-64-v4）に対応した CPU 向けで，その 512 ビットの幅をすべて使います．AVX-512 に対応しているのは，Intel の Core プロセッサでは Ice Lake，Tiger Lake，Rocket Lake（2019〜2021 年），Intel のサーバー向けプロセッサでは Skylake-SP（2017 年）以降の多く，AMD では Zen 4（2022 年）以降です．ただし，Intel の Core プロセッサでも，Alder Lake（2021 年）から Arrow Lake までは対応していません．AVX-512 に対応していない CPU をお使いの場合や，対応しているかどうか分からない場合は，アーカイブやパッケージは，名前に `avx2`，`amd64v3`，`x86_64_v3` を含むものを使ってください．Windows 向けのインストーラーは，どちらのビルドを入れるかを自動で選びます．ビルドが必要とする命令に対応していない CPU では，DAW などのホスト（プラグインを読み込むソフト）が，プラグインをスキャンする時点でクラッシュしてしまいます．
 
-- Windows 11 以降（x86-64）では，zip アーカイブを展開してください．プラグインとスタンドアロンのプログラムを動かすには，x64 用の [Microsoft Visual C++ 再頒布可能パッケージ](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist) が必要です．プラグイン（名前が `.vst3` などで終わるフォルダ）は，フォルダごと次の場所にコピーしてください．
+- Windows 11 以降（x86-64）では，インストーラー（`*-windows-x86_64-setup.exe`）を実行し，入れるプラグインと形式を選んでください．プラグインは `C:\Program Files\Common Files` の下の，ホストが探すフォルダに，スタンドアロンのプログラムは `C:\Program Files\ADLplug-Next` に入り，スタートメニューの「Yuma Kakei」フォルダにショートカットができます．インストーラーは，CPU が AVX-512 に対応していれば AVX-512 向けの，そうでなければ AVX2 向けのビルドを入れ，手で置かれたプラグインのコピーを削除します．プラグインとプログラムが必要とする x64 用の [Microsoft Visual C++ 再頒布可能パッケージ](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist) も，入っていないか古い場合は入れます．取り除くときは，「設定」の「インストールされているアプリ」から行ってください．zip アーカイブを使う場合は，展開して Microsoft Visual C++ 再頒布可能パッケージを自分で入れ，プラグイン（名前が `.vst3` などで終わるフォルダ）を，フォルダごと次の場所にコピーしてください．
   - `.vst3`: `C:\Program Files\Common Files\VST3`
   - `.lv2`: `C:\Program Files\Common Files\LV2` または `%APPDATA%\LV2`
   - `.aaxplugin`: `C:\Program Files\Common Files\Avid\Audio\Plug-Ins`
-- macOS 26 以降（Apple Silicon）では，zip アーカイブを展開してください．配布しているファイルは Apple の公証（notarization，Apple によるマルウェアの確認）を受けていないため，そのままでは macOS に読み込みを止められることがあります．ターミナルで `xattr -dr com.apple.quarantine <展開したフォルダ>` を実行して，ダウンロードしたときに付いた検疫の属性（インターネットから入手したことを示す印）を取り除いてください．プラグインは，次の場所にコピーしてください．
+- macOS 26 以降（Apple Silicon）では，インストーラー（`*-macos-arm64.pkg`）を開いてください．配布しているファイルは Apple の公証（notarization，Apple によるマルウェアの確認）を受けていないため，最初は macOS に開くのを止められます．そのときは，「システム設定」の「プライバシーとセキュリティ」で「このまま開く」を選んでください．プラグインは `/Library/Audio/Plug-Ins` と `/Library/Application Support/Avid/Audio/Plug-Ins` に，スタンドアロンのプログラムは `/Applications` に，この Mac のすべてのユーザーが使えるように入り，手で置かれたコピーは削除されます．入れるものは「カスタマイズ」ボタンで選べます．zip アーカイブを使う場合は，展開したファイルも同じ理由で macOS に読み込みを止められることがあるので，ターミナルで `xattr -dr com.apple.quarantine <展開したフォルダ>` を実行して，ダウンロードしたときに付いた検疫の属性（インターネットから入手したことを示す印）を取り除き，プラグインを次の場所にコピーしてください．
   - `.vst3`: `~/Library/Audio/Plug-Ins/VST3`
   - `.component`（AU）: `~/Library/Audio/Plug-Ins/Components`
   - `.lv2`: `~/Library/Audio/Plug-Ins/LV2`
@@ -62,7 +62,7 @@ ADLplug-Next: Yuma Kakei（GitHub アカウント: [yumakakei](https://github.co
 - RHEL 10 以降，AlmaLinux 10 以降，openSUSE では，rpm パッケージをインストールしてください（例: `sudo dnf install ./adlplug-next-*.x86_64_v3.rpm` または `sudo zypper install ./adlplug-next-*.x86_64_v3.rpm`．AVX-512 向けは `x86_64_v4`）．
 - その他の Linux（x86-64）では，tar.xz アーカイブを展開し，`.vst3` のフォルダを `~/.vst3` に，`.lv2` のフォルダを `~/.lv2` にコピーしてください．
 
-Linux では，画面の表示に X11 を使います．Wayland の環境でも，Xwayland を通して表示されます．AAX プラグインには PACE 社の署名がないため，Pro Tools Developer でしか読み込むことができません．各アーカイブとパッケージには，プラグインのライセンスの文書のほか，音色バンク（音色をまとめたデータ）の利用条件を記した `<プラグイン名>-banks.txt`（`ADLplug-Next-banks.txt` など）も入っています．
+Linux では，画面の表示に X11 を使います．Wayland の環境でも，Xwayland を通して表示されます．AAX プラグインには PACE 社の署名がないため，Pro Tools Developer でしか読み込むことができません．各インストーラー，アーカイブ，パッケージには，プラグインのライセンスの文書のほか，音色バンク（音色をまとめたデータ）の利用条件を記した `<プラグイン名>-banks.txt`（`ADLplug-Next-banks.txt` など）も入っています．
 
 ## ADLplug からの移行
 

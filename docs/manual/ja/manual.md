@@ -46,9 +46,9 @@ OPNplug-Next は，セガのメガドライブ（Genesis）の FM 音源チッ�
 
 ## インストール
 
-ビルドは [Releases](https://github.com/yumakakei/ADLplug-Next/releases) のページにあります．Windows，macOS，Linux 用のアーカイブと，Ubuntu 用，RHEL・AlmaLinux・openSUSE 用のパッケージです．お使いのコンピュータに合うビルドと，各プラグインを置く場所は，README の [インストール方法](https://github.com/yumakakei/ADLplug-Next/blob/main/README.ja.md#インストール方法) に書いてあります．
+ビルドは [Releases](https://github.com/yumakakei/ADLplug-Next/releases) のページにあります．Windows 用と macOS 用のインストーラーのほか，Windows，macOS，Linux 用のアーカイブと，Ubuntu 用，RHEL・AlmaLinux・openSUSE 用のパッケージがあります．インストーラーは，コンピュータのすべてのユーザーが使えるように，プラグインをホストが探す場所に入れ，手で置かれたコピーを削除します．Windows 用のインストーラーは，AVX-512 向けと AVX2 向けのどちらのビルドを入れるかも自動で選びます．お使いのコンピュータに合うアーカイブやパッケージと，各プラグインを置く場所は，README の [インストール方法](https://github.com/yumakakei/ADLplug-Next/blob/main/README.ja.md#インストール方法) に書いてあります．
 
-プラグインを取り除くには，コピーしたフォルダ（`ADLplug-Next.vst3` など）を削除するか，パッケージを削除してください．Ubuntu では `sudo apt remove adlplug-next opnplug-next` を，そのほかでは同じ名前で `sudo dnf remove` か `sudo zypper remove` を実行します．設定ファイルは残ります（[保存されるものと保存先](#保存されるものと保存先) を参照）．
+インストーラーで入れたものを取り除くには，Windows では「設定」の「インストールされているアプリ」を使ってください．macOS では，インストーラーが入れた場所（`/Library/Audio/Plug-Ins`，`/Library/Application Support/Avid/Audio/Plug-Ins`，`/Applications`）にあるプラグインとプログラムと，ライセンスの文書などが入った `/Library/Application Support/yumakakei/ADLplug-Next` のフォルダを削除してください．それ以外の場合は，コピーしたフォルダ（`ADLplug-Next.vst3` など）を削除するか，パッケージを削除してください．Ubuntu では `sudo apt remove adlplug-next opnplug-next` を，そのほかでは同じ名前で `sudo dnf remove` か `sudo zypper remove` を実行します．設定ファイルは残ります（[保存されるものと保存先](#保存されるものと保存先) を参照）．
 
 ## クイックスタート
 
