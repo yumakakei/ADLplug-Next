@@ -23,6 +23,10 @@ set(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "Architectures to build for on 
 include(Version)
 project(ADLplug VERSION "${ADLplug_VERSION}" LANGUAGES C CXX)
 set(PROJECT_VENDOR "Yuma Kakei")
+# The maker as identifiers and paths name it, without the space of the name to
+# show: the account on GitHub, which the bundle identifiers are made from, and
+# the folder of the plugins' configuration (sources/configuration.cc).
+set(PROJECT_VENDOR_ID "yumakakei")
 set(PROJECT_CONTACT "Yuma Kakei <yumasansansan@gmail.com>")
 set(PROJECT_HOMEPAGE "https://github.com/yumakakei/ADLplug-Next")
 # The version and the version to show, for the scripts that pack the builds
@@ -664,7 +668,7 @@ else()
   message(FATAL_ERROR "unsupported chip ${ADLplug_CHIP}")
 endif()
 set(ADLplug_LV2URI "${PROJECT_HOMEPAGE}#${ADLplug_NAME}")
-set(ADLplug_BUNDLE_ID "io.github.yumakakei.${ADLplug_NAME}")
+set(ADLplug_BUNDLE_ID "io.github.${PROJECT_VENDOR_ID}.${ADLplug_NAME}")
 
 # The emulator cores of the chip (cmake/Cores.cmake), for the tests and for the
 # training of profile-guided optimisation.
@@ -882,6 +886,7 @@ endif()
 list(JOIN ADLplug_UPSTREAM_CLASSES ", " ADLplug_UPSTREAM_CLASSES)
 target_compile_definitions(ADLplug PRIVATE
   "ADLPLUG_VERSION_DISPLAY=\"${ADLplug_VERSION_DISPLAY}\""
+  "ADLPLUG_VENDOR_ID=\"${PROJECT_VENDOR_ID}\""
   "ADLPLUG_UPSTREAM_NAME=\"${ADLplug_UPSTREAM_NAME}\""
   "ADLPLUG_UPSTREAM_MANUFACTURER=\"${ADLplug_UPSTREAM_MANUFACTURER}\""
   "ADLPLUG_UPSTREAM_VST2_CLASS=\"${ADLplug_UPSTREAM_VST2_CLASS}\"")

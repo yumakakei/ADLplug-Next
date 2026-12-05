@@ -99,6 +99,20 @@ File upstream_user_file_path()
     return data_dir.getChildFile(ADLPLUG_UPSTREAM_MANUFACTURER "/" ADLPLUG_UPSTREAM_NAME ".ini");
 }
 
+// The directory where each system keeps the data of a user's applications:
+// %APPDATA% on Windows, ~/.config or $XDG_CONFIG_HOME on Linux, as JUCE's user
+// application data directory is, and on macOS ~/Library/Application Support
+// rather than ~/Library, which is JUCE's.
+File user_data_directory()
+{
+    const File data_dir = File::getSpecialLocation(File::userApplicationDataDirectory);
+#if defined(JUCE_MAC)
+    return data_dir.getChildFile("Application Support");
+#else
+    return data_dir;
+#endif
+}
+
 }  // namespace
 
 Configuration::Configuration()
@@ -118,10 +132,12 @@ File Configuration::system_file_path()
 #endif
 }
 
+// In the folder of the maker as identifiers name it, yumakakei, which has no
+// space for a terminal or a script to quote (PROJECT_VENDOR_ID in
+// CMakeLists.txt), shared with any other program of the same maker.
 File Configuration::user_file_path()
 {
-    const File data_dir = File::getSpecialLocation(File::userApplicationDataDirectory);
-    return data_dir.getChildFile(JucePlugin_Manufacturer "/" JucePlugin_Name ".ini");
+    return user_data_directory().getChildFile(ADLPLUG_VENDOR_ID "/" JucePlugin_Name ".ini");
 }
 
 void Configuration::load_default()

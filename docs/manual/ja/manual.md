@@ -425,9 +425,9 @@ OPNplug-Next では，「LFO enabled」でチップの LFO をオンにし，そ
 
 各プラグインには，すべてのインスタンスで共通の設定ファイルもあります．中身は，最後にバンクや楽器を読み込んだり保存したりしたフォルダと，パソコンのキーの配列です（キーの割り当ては，このファイルで書き換えられます）．
 
-- Windows: `%APPDATA%\Yuma Kakei\ADLplug-Next.ini`
-- macOS: `~/Library/Yuma Kakei/ADLplug-Next.ini`
-- Linux: `~/.config/Yuma Kakei/ADLplug-Next.ini`（`$XDG_CONFIG_HOME` があれば，その下）
+- Windows: `%APPDATA%\yumakakei\ADLplug-Next.ini`
+- macOS: `~/Library/Application Support/yumakakei/ADLplug-Next.ini`
+- Linux: `~/.config/yumakakei/ADLplug-Next.ini`（`$XDG_CONFIG_HOME` があれば，その下）
 
 OPNplug-Next の設定ファイルは，同じ場所の `OPNplug-Next.ini` です．まだ設定ファイルがないときは，ADLplug や OPNplug の設定を読み込み，自分の設定として保存します．Linux では，`/etc/ADLplug-Next/ADLplug-Next.ini` に，すべての利用者に共通の初期値を置くことができます．ADLplug や OPNplug で作ったプロジェクトがどう開かれるかは，README の [ADLplug からの移行](https://github.com/yumakakei/ADLplug-Next/blob/main/README.ja.md#adlplug-からの移行) に書いてあります．
 
