@@ -1,0 +1,27 @@
+/*
+SPDX-FileCopyrightText: 2026 Yuma Kakei <yumasansansan@gmail.com>
+SPDX-License-Identifier: GPL-3.0-or-later
+
+This file is part of ADLplug-Next. The SPDX lines name its copyright holder and
+its license, in the machine-readable form of the REUSE specification: the GNU
+General Public License, version 3 or any later version
+(LICENSES/GPL-3.0-or-later.txt).
+
+The English of the titles and descriptions of the installer for macOS
+(installer/macos/distribution.xml), each the same as its key, for the keys of
+ja.lproj/Localizable.strings. When ja.lproj had the only table, Installer named
+the package in Japanese on a runner of CI, as if English had no strings: this
+table gives English its own.
+*/
+
+"ADLplug-Next and OPNplug-Next" = "ADLplug-Next and OPNplug-Next";
+"FM synthesizer plugins that recreate the Yamaha OPL3 (YMF262)." = "FM synthesizer plugins that recreate the Yamaha OPL3 (YMF262).";
+"FM synthesizer plugins that recreate the Yamaha OPN2 (YM2612) and OPNA (YM2608)." = "FM synthesizer plugins that recreate the Yamaha OPN2 (YM2612) and OPNA (YM2608).";
+"Into /Library/Audio/Plug-Ins/VST3." = "Into /Library/Audio/Plug-Ins/VST3.";
+"Into /Library/Audio/Plug-Ins/Components." = "Into /Library/Audio/Plug-Ins/Components.";
+"Into /Library/Audio/Plug-Ins/LV2." = "Into /Library/Audio/Plug-Ins/LV2.";
+"Into /Library/Application Support/Avid/Audio/Plug-Ins. It has no PACE signature, so only Pro Tools Developer loads it." = "Into /Library/Application Support/Avid/Audio/Plug-Ins. It has no PACE signature, so only Pro Tools Developer loads it.";
+"Standalone program" = "Standalone program";
+"Into /Applications." = "Into /Applications.";
+"Licenses and the terms of the banks" = "Licenses and the terms of the banks";
+"Into /Library/Application Support/yumakakei/ADLplug-Next." = "Into /Library/Application Support/yumakakei/ADLplug-Next.";

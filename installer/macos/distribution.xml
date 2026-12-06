@@ -17,8 +17,9 @@ and the terms are always installed. Everything goes where it goes for every user
 of the Mac, so that the installation needs an administrator, and the package
 runs on Apple silicon with macOS 26 or later, as the builds do. Titles and
 descriptions are written in English, and serve as the keys of
-resources/ja.lproj/Localizable.strings, which gives them in Japanese: where
-Installer finds no Japanese, the English shows.
+Localizable.strings in resources/en.lproj and resources/ja.lproj, which give
+them in English and in Japanese. English needs a table of its own: without one,
+Installer showed the Japanese on a runner of CI.
 -->
 <installer-gui-script minSpecVersion="2">
     <title>ADLplug-Next and OPNplug-Next</title>

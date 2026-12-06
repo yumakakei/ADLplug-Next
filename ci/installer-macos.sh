@@ -199,6 +199,12 @@ sudo mkdir -p /Library/Audio/Plug-Ins/Components/ADLplug-Next.component
 echo old | sudo tee /Library/Audio/Plug-Ins/Components/ADLplug-Next.component/left-over.txt > /dev/null
 
 echo "Console user: $(stat -f %Su /dev/console)"
+# The languages that choose those of Installer, which names the package in one.
+user_languages=$(defaults read -g AppleLanguages 2> /dev/null | tr -d ' \n' || echo none)
+root_languages=$(sudo defaults read -g AppleLanguages 2> /dev/null | tr -d ' \n' || echo none)
+system_languages=$(defaults read /Library/Preferences/.GlobalPreferences AppleLanguages 2> /dev/null |
+  tr -d ' \n' || echo none)
+echo "Languages: $user_languages for $(id -un), $root_languages for root, $system_languages for the system"
 sudo installer -pkg "$pkg" -target /
 check_installed
 for copy in "$HOME/Library/Audio/Plug-Ins/VST3/ADLplug-Next.vst3" "$HOME/Library/Audio/Plug-Ins/LV2/OPNplug-Next.lv2" \
