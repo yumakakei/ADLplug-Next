@@ -11,10 +11,11 @@
 #
 # Makes the installer of ADLplug-Next and OPNplug-Next for Windows
 # (installer/windows/ADLplug-Next.iss) from the packs of ci/package.sh under
-# <artifacts>, windows-x86_64-avx2-<chip>.tar and windows-x86_64-avx512-<chip>.tar
-# of both chips, as <directory>/windows-x86_64-setup.exe, which ci/publish.sh
-# names after the version. CI runs it on Windows (.github/workflows/ci.yml),
-# after ci/setup.sh, whose Clang and LLD build the installer's cpu-level.exe.
+# <artifacts>, windows-x86_64-avx2-<chip>.tar and
+# windows-x86_64-avx512-<chip>.tar of both chips, as
+# <directory>/windows-x86_64-setup.exe, which ci/publish.sh names after the
+# version. CI runs it on Windows (.github/workflows/ci.yml), after ci/setup.sh,
+# whose Clang and LLD build the installer's cpu-level.exe.
 #
 # It fetches two things. Inno Setup 7, which compiles the installer, at its
 # latest release, checked by its SHA-256, which GitHub lists as the release
@@ -32,9 +33,13 @@
 #    chose, each plugin the same as its pack, deletes the copies put in the
 #    places of the user's own beforehand and what was left over in a plugin's
 #    own place, makes the shortcuts in the folder Yuma Kakei of the Start menu,
-#    and writes one entry of installed apps, in the registry's 64-bit view;
-#  - installing again with /BUILD=avx2 installs the builds for AVX2, and leaves
-#    one entry still;
+#    writes one entry of installed apps, in the registry's 64-bit view, and
+#    leaves the runner's Visual C++ Redistributable if it is the version that
+#    Setup carries or a newer one, or installs the one it carries if not;
+#  - installing again with /BUILD=avx2, where the registry says the runner's
+#    Visual C++ Redistributable is a build older than Setup's, installs the
+#    builds for AVX2, runs vc_redist.x64.exe, which has to end with what Setup
+#    takes for success, and leaves one entry still;
 #  - uninstalling removes all of it, the entry and the shortcuts too.
 set -euo pipefail
 
@@ -170,6 +175,7 @@ start_menu="$(cygpath --unix --allusers --smprograms)/Yuma Kakei"
 user_vst3="$(cygpath --unix "$LOCALAPPDATA")/Programs/Common/VST3"
 user_lv2="$(cygpath --unix "$APPDATA")/LV2"
 uninstall_key='HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall'
+runtime_key='HKLM\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64'
 
 run_setup() {  # log argument...
   local log=$1
@@ -209,6 +215,66 @@ check_installed() {  # build
   echo "The builds for $build are installed, with one entry of installed apps."
 }
 
+# A DWORD value in the registry's 64-bit view, in decimal.
+dword() {  # key name
+  local line
+  line=$(windows_options reg query "$1" /v "$2" /reg:64 | tr -d '\r' | grep -E "^ +$2 +REG_DWORD +0x")
+  printf '%d\n' "${line##* }"
+}
+
+# The version of the Visual C++ Redistributable that the system has, where
+# Microsoft's installers of it write it and Setup reads it, or nothing.
+runtime_version() {
+  if windows_options reg query "$runtime_key" /v Installed /reg:64 > /dev/null 2>&1 &&
+     [ "$(dword "$runtime_key" Installed)" -eq 1 ]; then
+    echo "$(dword "$runtime_key" Major).$(dword "$runtime_key" Minor).$(dword "$runtime_key" Bld).$(dword "$runtime_key" Rbld)"
+  fi
+}
+
+# Writes a version there.
+write_runtime_version() {  # major.minor.build.revision
+  local name values
+  IFS=. read -r -a values <<< "$1"
+  for name in Major Minor Bld Rbld; do
+    windows_options reg add "$runtime_key" /v "$name" /t REG_DWORD /d "${values[0]}" /f /reg:64 > /dev/null
+    values=("${values[@]:1}")
+  done
+}
+
+# Whether version $1 is $2 or newer.
+newer_or_same() {  # a b
+  [ "$(printf '%s\n' "$1" "$2" | sort -V | head -n 1)" = "$2" ]
+}
+
+# What Setup did with the Visual C++ Redistributable that it carries, by its
+# log: left the system's, or ran vc_redist.x64.exe, which has to end with what
+# Setup takes for success, 0, 1638 (the system has a newer one) or 3010 (it
+# needs a restart).
+check_runtime() {  # log left|ran
+  local code
+  code=$(tr -d '\r' < "$1" | sed -n 's/.*vc_redist\.x64\.exe exited with \(-\{0,1\}[0-9]\{1,\}\).*/\1/p')
+  case $2:$code in
+    left:)
+      echo "Setup left the Visual C++ Redistributable of the runner."
+      ;;
+    left:*)
+      echo "error: Setup ran vc_redist.x64.exe, which exited with $code, though the runner had its version or a newer one" >&2
+      exit 1
+      ;;
+    ran:0 | ran:1638 | ran:3010)
+      echo "Setup ran vc_redist.x64.exe, which exited with $code."
+      ;;
+    ran:)
+      echo "error: Setup did not run vc_redist.x64.exe, though the runner's Visual C++ Redistributable was older" >&2
+      exit 1
+      ;;
+    *)
+      echo "error: vc_redist.x64.exe exited with $code" >&2
+      exit 1
+      ;;
+  esac
+}
+
 # Copies put in place by hand: in the places of the user's own, and something
 # left over in a plugin's own place.
 mkdir -p "$user_lv2/ADLplug-Next.lv2" "$user_vst3/OPNplug-Next.vst3" "$common_files/VST3/ADLplug-Next.vst3"
@@ -216,8 +282,19 @@ echo old > "$user_lv2/ADLplug-Next.lv2/manifest.ttl"
 echo old > "$user_vst3/OPNplug-Next.vst3/desktop.ini"
 echo old > "$common_files/VST3/ADLplug-Next.vst3/left-over.txt"
 
+# Setup has to leave the runner's Visual C++ Redistributable if it is the
+# version that Setup carries or a newer one, and to install the one it carries
+# if not.
+runner_runtime=$(runtime_version)
+runtime_expected=ran
+if [ -n "$runner_runtime" ] && newer_or_same "$runner_runtime" "$vc_redist_version"; then
+  runtime_expected=left
+fi
+echo "Visual C++ Redistributable: ${runner_runtime:-none} on the runner, $vc_redist_version in Setup"
+
 run_setup "$work/install.log"
 check_installed "$build_here"
+check_runtime "$work/install.log" "$runtime_expected"
 for copy in "$user_lv2/ADLplug-Next.lv2" "$user_vst3/OPNplug-Next.vst3"; do
   if [ -e "$copy" ]; then
     echo "error: Setup left $copy, a copy put there by hand" >&2
@@ -225,8 +302,17 @@ for copy in "$user_lv2/ADLplug-Next.lv2" "$user_vst3/OPNplug-Next.vst3"; do
   fi
 done
 
+# Installing again, where the runner's Visual C++ Redistributable looks a build
+# older than the one Setup carries, has to run vc_redist.x64.exe: the version
+# that the registry says is written so, and put back afterwards.
+runner_runtime=$(runtime_version)
+IFS=. read -r carried_major carried_minor carried_build carried_revision <<< "$vc_redist_version"
+write_runtime_version "$carried_major.$carried_minor.$((carried_build - 1)).$carried_revision"
 run_setup "$work/install-avx2.log" /BUILD=avx2
 check_installed avx2
+check_runtime "$work/install-avx2.log" ran
+echo "After vc_redist.x64.exe, the registry says $(runtime_version); it is put back to $runner_runtime."
+write_runtime_version "$runner_runtime"
 
 windows_options "$program_files/ADLplug-Next/unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART \
   "/LOG=$(win "$work/uninstall.log")"
